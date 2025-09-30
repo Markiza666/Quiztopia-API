@@ -1,0 +1,141 @@
+service: quiztopia-api
+frameworkVersion: "3"
+
+provider:
+  name: aws
+  runtime: nodejs20.x
+  region: eu-north-1
+  stage: dev
+  memorySize: 128
+  timeout: 10
+  environment:
+    TABLE_NAME: ${self:custom.tableName}
+    JWT_SECRET: "your-super-secret-key" # IMPORTANT: CHANGE THIS IN PRODUCTION
+  iam:
+    role:
+      statements:
+        - Effect: "Allow"
+          Action:
+            - "dynamodb:GetItem"
+            - "dynamodb:PutItem"
+            - "dynamodb:UpdateItem"
+            - "dynamodb:DeleteItem"
+            - "dynamodb:Query"
+            - "dynamodb:Scan"
+          Resource:
+            - "arn:aws:dynamodb:${self:provider.region}:*:table/${self:custom.tableName}"
+            - "arn:aws:dynamodb:${self:provider.region}:*:table/${self:custom.tableName}/index/*"
+
+custom:
+  tableName: quiztopia-table-${self:provider.stage}
+  esbuild:
+    bundle: true
+    minify: false
+    sourcemap: true
+    exclude:
+      - 'aws-sdk'
+
+package:
+  individually: true
+  include: 
+    - 'static/**'
+
+functions:
+  signup:
+    handler: src/auth/handler.signupHandler
+    events:
+      - httpApi:
+          path: /signup
+          method: post
+  login:
+    handler: src/auth/handler.loginHandler
+    events:
+      - httpApi:
+          path: /login
+          method: post
+
+  createQuiz:
+    handler: src/quizzes/handler.createQuizHandler
+    events:
+      - httpApi:
+          path: /quizzes
+          method: post
+  getQuizzes:
+    handler: src/quizzes/handler.getQuizzesHandler
+    events:
+      - httpApi:
+          path: /quizzes
+          method: get
+  getQuizQuestions:
+    handler: src/quizzes/handler.getQuizQuestionsHandler
+    events:
+      - httpApi:
+          path: /quizzes/{quizId}/questions
+          method: get
+  createQuizQuestion:
+    handler: src/quizzes/handler.createQuizQuestionHandler
+    events:
+      - httpApi:
+          path: /quizzes/{quizId}/questions
+          method: post
+  deleteQuiz:
+    handler: src/quizzes/handler.deleteQuizHandler
+    events:
+      - httpApi:
+          path: /quizzes/{quizId}
+          method: delete
+
+  submitScore:
+    handler: src/leaderboard/handler.submitScoreHandler
+    events:
+      - httpApi:
+          path: /leaderboard/{quizId}
+          method: post
+  getLeaderboard:
+    handler: src/leaderboard/handler.getLeaderboardHandler
+    events:
+      - httpApi:
+          path: /leaderboard/{quizId}
+          method: get
+
+  swagger:
+    handler: src/swagger/handler.swaggerHandler
+    events:
+      - httpApi:
+          path: /swagger
+          method: get
+      - httpApi: 
+          path: /swagger.json
+          method: get
+
+resources:
+  Resources:
+    QuiztopiaTable:
+      Type: AWS::DynamoDB::Table
+      Properties:
+        TableName: ${self:custom.tableName}
+        AttributeDefinitions:
+          - AttributeName: PK
+            AttributeType: S
+          - AttributeName: SK
+            AttributeType: S
+          - AttributeName: GSI1PK
+            AttributeType: S
+          - AttributeName: GSI1SK
+            AttributeType: S
+        KeySchema:
+          - AttributeName: PK
+            KeyType: HASH
+          - AttributeName: SK
+            KeyType: RANGE
+        GlobalSecondaryIndexes:
+          - IndexName: GSI1
+            KeySchema:
+              - AttributeName: GSI1PK
+                KeyType: HASH
+              - AttributeName: GSI1SK
+                KeyType: RANGE
+            Projection:
+              ProjectionType: ALL
+        BillingMode: PAY_PER_REQUEST
+        

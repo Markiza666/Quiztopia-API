@@ -1,0 +1,38 @@
+<!-- Static HTML file to render the Swagger (OpenAPI) documentation -->
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>Quiztopia API Documentation</title>
+        <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/swagger-ui/3.52.0/swagger-ui.min.css" />
+        <style>
+            body { margin: 0; padding: 0; }
+            .swagger-ui .topbar { background-color: #3B82F6; } /* Tailwind blue-500 */
+            .swagger-ui .topbar .title { color: white; }
+        </style>
+    </head>
+    <body>
+        <div id="swagger-ui"></div>
+
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/swagger-ui/3.52.0/swagger-ui-bundle.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/swagger-ui/3.52.0/swagger-ui-standalone-preset.js"></script>
+        
+        <script>
+            // NOTE: The placeholder below will be replaced by the Lambda function with the correct URL
+            const swaggerJsonUrl = 'YOUR_API_BASE_URL/swagger.json';
+
+            // Render the Swagger UI
+            SwaggerUIBundle({
+                url: swaggerJsonUrl, // This is the new source for the specification
+                dom_id: '#swagger-ui',
+                presets: [
+                    SwaggerUIBundle.presets.apis,
+                    SwaggerUIStandalonePreset
+                ],
+                layout: "StandaloneLayout",
+                deepLinking: true,
+                defaultModelsExpandDepth: -1 // Collapse models by default
+            });
+        </script>
+    </body>
+</html>
