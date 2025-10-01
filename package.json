@@ -32,7 +32,6 @@
     "@types/http-errors": "^2.0.5",
     "@types/jsonwebtoken": "^9.0.10",
     "serverless": "^4.19.1",
-    "serverless-esbuild": "^1.55.1",
     "typescript": "^5.9.2"
   }
 }

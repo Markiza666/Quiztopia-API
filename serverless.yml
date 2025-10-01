@@ -34,11 +34,24 @@ custom:
     sourcemap: true
     exclude:
       - 'aws-sdk'
-
+    entrypoints:
+      signup: src/auth/handler.ts
+      login: src/auth/handler.ts
+      createQuiz: src/quizzes/handler.ts
+      getQuizzes: src/quizzes/handler.ts
+      getQuizQuestions: src/quizzes/handler.ts
+      createQuizQuestion: src/quizzes/handler.ts
+      deleteQuiz: src/quizzes/handler.ts
+      submitScore: src/leaderboard/handler.ts
+      getLeaderboard: src/leaderboard/handler.ts
+    
 package:
   individually: true
   include: 
     - 'static/**'
+  patterns:
+    - 'swaggerEntry.js'
+    - 'swaggerEntry.js.map'
 
 functions:
   signup:
@@ -99,13 +112,13 @@ functions:
           method: get
 
   swagger:
-    handler: src/swagger/handler.swaggerHandler
+    handler: swaggerEntry.swaggerHandler
     events:
       - httpApi:
           path: /swagger
-          method: get
-      - httpApi: 
-          path: /swagger.json
+          method: get 
+      - httpApi:
+          path: /swagger.json     
           method: get
 
 resources:

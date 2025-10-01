@@ -16,7 +16,7 @@
   },
   "include": [
     "src/**/*"
-  ],
+, "swaggerEntry.ts"  ],
   "exclude": [
     "node_modules"
   ]
