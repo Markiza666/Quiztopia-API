@@ -10,7 +10,7 @@ provider:
   timeout: 10
   environment:
     TABLE_NAME: ${self:custom.tableName}
-    JWT_SECRET: "your-super-secret-key" # IMPORTANT: CHANGE THIS IN PRODUCTION
+    JWT_SECRET: "my-super-secret-key" # IMPORTANT: CHANGE THIS IN PRODUCTION
   iam:
     role:
       statements:
@@ -44,6 +44,7 @@ custom:
       deleteQuiz: src/quizzes/handler.ts
       submitScore: src/leaderboard/handler.ts
       getLeaderboard: src/leaderboard/handler.ts
+      swaggerHandler: swaggerEntry.ts
     
 package:
   individually: true
@@ -111,15 +112,15 @@ functions:
           path: /leaderboard/{quizId}
           method: get
 
-  swagger:
+  swaggerHandler:
     handler: swaggerEntry.swaggerHandler
     events:
       - httpApi:
           path: /swagger
-          method: get 
-      - httpApi:
-          path: /swagger.json     
-          method: get
+          method: GET
+      # - httpApi:
+      #     path: /spec.json
+      #     method: GET
 
 resources:
   Resources:

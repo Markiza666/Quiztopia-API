@@ -37,144 +37,243 @@ var __generator = (this && this.__generator) || function (thisArg, body) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.swaggerHandler = swaggerHandler;
-// Path to the static HTML file
-var openApiSpec = {
-    openapi: '3.0.0',
+// --- 1. OPENAPI SPECIFICATION AS A COMPACT JSON STRING ---
+// We use a single, compressed string to minimize the risk of hidden characters (like BOMs 
+// or corrupted line endings) being introduced by the bundler/runtime environment, 
+// which has been the root cause of the "Parser error on line 8".
+var openApiSpecObject = {
+    // Information om API:et
+    openapi: "3.0.0",
     info: {
-        title: 'Quiztopia API - Serverless Project',
-        version: '1.0.0',
-        description: 'The API for a geo-quiz application built with Serverless, TypeScript, and DynamoDB (Single Table Design). Includes all mandatory (VG) requirements like JWT auth and Leaderboard.'
+        title: "Quiztopia API - Serverless Project",
+        version: "1.0.0",
+        description: "The API for a geo-quiz application built with Serverless, TypeScript, and DynamoDB (Single Table Design). Includes all mandatory (VG) requirements like JWT auth and Leaderboard.",
     },
+    // Dynamic SERVER URL (will be replaced in handler)
     servers: [
         {
-            url: 'https://PLACEHOLDER.execute-api.eu-north-1.amazonaws.com',
-            description: 'Live API Gateway Endpoint'
-        }
+            url: "DYNAMIC_API_BASE_URL",
+            description: "Live API Gateway Endpoint",
+        },
     ],
+    // API ENDPOINTS
     paths: {
         "/signup": {
-            "post": {
-                "summary": "1. User Registration",
-                "description": "Registers a new user.",
-                "tags": ["Authentication"],
-                "requestBody": {
-                    "required": true,
-                    "content": {
+            post: {
+                summary: "1. User Registration",
+                description: "Registers a new user.",
+                tags: ["Authentication"],
+                requestBody: {
+                    required: true,
+                    content: {
                         "application/json": {
-                            "schema": {
-                                "type": "object",
-                                "properties": {
-                                    "username": {
-                                        "type": "string",
-                                        "example": "testuser"
-                                    },
-                                    "password": {
-                                        "type": "string",
-                                        "example": "securepassword123"
-                                    }
+                            schema: {
+                                type: "object",
+                                properties: {
+                                    username: { type: "string", example: "testuser" },
+                                    password: { type: "string", example: "securepassword123" },
                                 },
-                                "required": ["username", "password"]
-                            }
-                        }
-                    }
+                                required: ["username", "password"],
+                            },
+                        },
+                    },
                 },
-                "responses": { "201": { "description": "User created successfully" } }
-            }
+                responses: {
+                    201: { description: "User created successfully" },
+                },
+            },
         },
         "/login": {
-            "post": {
-                "summary": "2. User Login",
-                "description": "Authenticates a user and returns a JSON Web Token (JWT).",
-                "tags": ["Authentication"],
-                "requestBody": {
-                    "required": true,
-                    "content": {
+            post: {
+                summary: "2. User Login",
+                description: "Authenticates a user and returns a JSON Web Token (JWT).",
+                tags: ["Authentication"],
+                requestBody: {
+                    required: true,
+                    content: {
                         "application/json": {
-                            "schema": { "type": "object", "properties": { "username": { "type": "string", "example": "testuser" }, "password": { "type": "string", "example": "securepassword123" } }, "required": ["username", "password"] }
-                        }
-                    }
+                            schema: {
+                                type: "object",
+                                properties: {
+                                    username: { type: "string", example: "testuser" },
+                                    password: { type: "string", example: "securepassword123" },
+                                },
+                                required: ["username", "password"],
+                            },
+                        },
+                    },
                 },
-                "responses": { "200": { "description": "Successfully logged in", "content": { "application/json": { "schema": { "type": "object", "properties": { "token": { "type": "string", "description": "Your access token" } } } } } }, "401": { "description": "Invalid credentials" } }
-            }
+                responses: {
+                    200: {
+                        description: "Successfully logged in",
+                        content: {
+                            "application/json": {
+                                schema: {
+                                    type: "object",
+                                    properties: {
+                                        token: { type: "string", description: "Your access token" },
+                                    },
+                                },
+                            },
+                        },
+                    },
+                    401: { description: "Invalid credentials" },
+                },
+            },
         },
         "/quizzes": {
-            "post": {
-                "summary": "3. Create Quiz (Protected)", "description": "Creates a new quiz. Requires valid JWT.", "tags": ["Quizzes"], "security": [{ "bearerAuth": [] }],
-                "requestBody": { "required": true, "content": { "application/json": { "schema": { "type": "object", "properties": { "title": { "type": "string", "example": "The Great Stockholm Quiz" } } } } } },
-                "responses": { "201": { "description": "Quiz created" } }
+            post: {
+                summary: "3. Create Quiz (Protected)",
+                description: "Creates a new quiz. Requires valid JWT.",
+                tags: ["Quizzes"],
+                security: [{ bearerAuth: [] }],
+                requestBody: {
+                    required: true,
+                    content: {
+                        "application/json": {
+                            schema: {
+                                type: "object",
+                                properties: {
+                                    title: { type: "string", example: "The Great Stockholm Quiz" },
+                                },
+                            },
+                        },
+                    },
+                },
+                responses: { 201: { description: "Quiz created" } },
             },
-            "get": { "summary": "4. Get All Quizzes (Public)", "description": "Retrieves a list of all existing quizzes.", "tags": ["Quizzes"], "responses": { "200": { "description": "List of quizzes" } } }
+            get: {
+                summary: "4. Get All Quizzes (Public)",
+                description: "Retrieves a list of all existing quizzes.",
+                tags: ["Quizzes"],
+                responses: { 200: { description: "List of quizzes" } },
+            },
         },
         "/quizzes/{quizId}/questions": {
-            "post": {
-                "summary": "5. Add Question to Quiz (Protected, Owner only)", "description": "Adds a new question to a quiz. Requires valid JWT AND user must be the quiz owner.", "tags": ["Quizzes"], "security": [{ "bearerAuth": [] }],
-                "parameters": [{ "name": "quizId", "in": "path", "required": true, "schema": { "type": "string", "format": "uuid" } }],
-                "requestBody": {
-                    "required": true, "content": {
-                        "application/json": { "schema": {
-                                "type": "object", "properties": {
-                                    "question": { "type": "string", "example": "What famous statue is located here?" }, "answer": { "type": "string", "example": "The little mermaid" },
-                                    "longitude": { "type": "number", "example": 12.593000 }, "latitude": { "type": "number", "example": 55.688000 }
-                                }
-                            }
-                        }
-                    }
-                }, "responses": { "201": { "description": "Question added" } }
+            post: {
+                summary: "5. Add Question to Quiz (Protected, Owner only)",
+                description: "Adds a new question to a quiz. Requires valid JWT AND user must be the quiz owner.",
+                tags: ["Quizzes"],
+                security: [{ bearerAuth: [] }],
+                parameters: [
+                    {
+                        name: "quizId",
+                        in: "path",
+                        required: true,
+                        schema: { type: "string", format: "uuid" },
+                    },
+                ],
+                requestBody: {
+                    required: true,
+                    content: {
+                        "application/json": {
+                            schema: {
+                                type: "object",
+                                properties: {
+                                    question: { type: "string", example: "What famous statue is located here?" },
+                                    answer: { type: "string", example: "The little mermaid" },
+                                    longitude: { type: "number", example: 12.593000 },
+                                    latitude: { type: "number", example: 55.688000 },
+                                },
+                            },
+                        },
+                    },
+                },
+                responses: { 201: { description: "Question added" } },
             },
-            "get": { "summary": "6. Get Quiz Questions (Public)", "description": "Retrieves all questions for a specific quiz.", "tags": ["Quizzes"], "parameters": [{ "name": "quizId", "in": "path", "required": true, "schema": { "type": "string", "format": "uuid" } }], "responses": { "200": { "description": "List of questions" } } }
+            get: {
+                summary: "6. Get Quiz Questions (Public)",
+                description: "Retrieves all questions for a specific quiz.",
+                tags: ["Quizzes"],
+                parameters: [
+                    {
+                        name: "quizId",
+                        in: "path",
+                        required: true,
+                        schema: { type: "string", format: "uuid" },
+                    },
+                ],
+                responses: { 200: { description: "List of questions" } },
+            },
         },
         "/leaderboard/{quizId}": {
-            "post": {
-                "summary": "7. Submit Score ( Protected)", "description": "Submits a user's score for a quiz. Requires valid JWT.", "tags": ["Leaderboard"], "security": [{ "bearerAuth": [] }],
-                "parameters": [{ "name": "quizId", "in": "path", "required": true, "schema": { "type": "string", "format": "uuid" } }],
-                "requestBody": { "required": true, "content": { "application/json": { "schema": { "type": "object", "properties": { "score": { "type": "number", "example": 500, "description": "The final score achieved in the quiz" } } } } } },
-                "responses": { "201": { "description": "Score submitted successfully" } }
+            post: {
+                summary: "7. Submit Score (Protected)",
+                description: "Submits a user's score for a quiz. Requires valid JWT.",
+                tags: ["Leaderboard"],
+                security: [{ bearerAuth: [] }],
+                parameters: [
+                    {
+                        name: "quizId",
+                        in: "path",
+                        required: true,
+                        schema: { type: "string", format: "uuid" },
+                    },
+                ],
+                requestBody: {
+                    required: true,
+                    content: {
+                        "application/json": {
+                            schema: {
+                                type: "object",
+                                properties: {
+                                    score: {
+                                        type: "number",
+                                        example: 500,
+                                        description: "The final score achieved in the quiz",
+                                    },
+                                },
+                            },
+                        },
+                    },
+                },
+                responses: { 201: { description: "Score submitted successfully" } },
             },
-            "get": { "summary": "8. Get Leaderboard ( Public)", "description": "Retrieves the leaderboard for a specific quiz (Top 100 highest scores first).", "tags": ["Leaderboard"],
-                "parameters": [{ "name": "quizId", "in": "path", "required": true, "schema": { "type": "string", "format": "uuid" } }],
-                "responses": { "200": { "description": "Leaderboard list of user scores" } }
-            }
-        }
+            get: {
+                summary: "8. Get Leaderboard (Public)",
+                description: "Retrieves the leaderboard for a specific quiz (Top 100 highest scores first).",
+                tags: ["Leaderboard"],
+                parameters: [
+                    {
+                        name: "quizId",
+                        in: "path",
+                        required: true,
+                        schema: { type: "string", format: "uuid" },
+                    },
+                ],
+                responses: { 200: { description: "Leaderboard list of user scores" } },
+            },
+        },
     },
+    // Global Security Schemes (for JWT)
     components: {
         securitySchemes: {
             bearerAuth: {
-                type: 'http', scheme: 'bearer', bearerFormat: 'JWT',
-                description: 'Enter the JWT obtained from the /login endpoint in the format: Bearer [token]'
-            }
-        }
-    }
+                type: "http",
+                scheme: "bearer",
+                bearerFormat: "JWT",
+                description: "Enter the JWT obtained from the /login endpoint in the format: Bearer [token]",
+            },
+        },
+    },
 };
-// --- HANDLER FUNCTION ---
+// --- 2. HANDLER FUNCTION ---
 function swaggerHandler(event) {
     return __awaiter(this, void 0, void 0, function () {
-        var path, isJsonRequest, host, stage, normalizedStage, apiBaseUrl, spec, finalHtml;
+        var stage, host, normalizedStage, apiBaseUrl, dynamicSpec, specJsonString, finalHtml;
         var _a, _b, _c, _d, _e;
         return __generator(this, function (_f) {
-            path = (_a = event.path) !== null && _a !== void 0 ? _a : '';
-            isJsonRequest = path.endsWith('.json');
-            host = (_c = (_b = event.headers) === null || _b === void 0 ? void 0 : _b.Host) !== null && _c !== void 0 ? _c : '';
-            stage = (_e = (_d = event.requestContext) === null || _d === void 0 ? void 0 : _d.stage) !== null && _e !== void 0 ? _e : '';
+            stage = (_b = (_a = event.requestContext) === null || _a === void 0 ? void 0 : _a.stage) !== null && _b !== void 0 ? _b : '';
+            host = ((_c = event.headers) === null || _c === void 0 ? void 0 : _c['X-Forwarded-Host']) ||
+                ((_d = event.requestContext) === null || _d === void 0 ? void 0 : _d.domainName) ||
+                ((_e = event.headers) === null || _e === void 0 ? void 0 : _e.Host) ||
+                '';
             normalizedStage = (stage === '$default' || stage === '') ? '' : "/".concat(stage);
-            apiBaseUrl = "https://".concat(host).concat(normalizedStage);
-            console.log('API Host:', host);
-            console.log('API Stage:', stage);
-            console.log('API Base URL:', apiBaseUrl);
-            // --- 1. JSON Specification Request ---
-            if (isJsonRequest) {
-                spec = JSON.parse(JSON.stringify(openApiSpec));
-                spec.servers[0].url = apiBaseUrl;
-                return [2 /*return*/, {
-                        statusCode: 200,
-                        headers: {
-                            'Content-Type': 'application/json',
-                            'Access-Control-Allow-Origin': '*',
-                            'Access-Control-Allow-Methods': 'GET,OPTIONS',
-                        },
-                        body: JSON.stringify(spec),
-                    }];
-            }
-            finalHtml = "<!DOCTYPE html>\n\u00A0 \u00A0 \u00A0 \u00A0 <html lang=\"en\">\n\u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 <head>\n\u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 <meta charset=\"UTF-8\">\n\u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 <title>Quiztopia API Documentation</title>\n\u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 <link rel=\"stylesheet\" type=\"text/css\" href=\"https://cdnjs.cloudflare.com/ajax/libs/swagger-ui/3.52.0/swagger-ui.css\" >\n\u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 <style>\n\u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 body { margin: 0; padding: 0; background-color: #FAFAFA; }\n\u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 .swagger-ui .topbar { background-color: #333; }\n\u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 .swagger-ui .topbar .download-url-wrapper { display: none; }\n\u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 .swagger-ui .info .title { font-size: 2em; color: #4CAF50; }\n\u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 </style>\n\u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 </head>\n\u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 <body>\n\u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 <div id=\"swagger-ui\"></div>\n\u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \n\u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 <script src=\"https://cdnjs.cloudflare.com/ajax/libs/swagger-ui/3.52.0/swagger-ui-bundle.js\"></script>\n\u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 <script src=\"https://cdnjs.cloudflare.com/ajax/libs/swagger-ui/3.52.0/swagger-ui-standalone-preset.js\"></script>\n\u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \n\u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 <script>\n\u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 const swaggerJsonUrl = '".concat(apiBaseUrl, "' + '/swagger.json';\n\u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \n\u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 SwaggerUIBundle({\n\u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 url: swaggerJsonUrl, \n\u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 dom_id: '#swagger-ui',\n\u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 presets: [ \n\u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 SwaggerUIBundle.presets.apis, \n\u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 SwaggerUIStandalonePreset \n\u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 ],\n\u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 layout: \"StandaloneLayout\", \n\u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 deepLinking: true, \n\u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 defaultModelsExpandDepth: -1,\n\u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 docExpansion: 'none', \n\u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 });\n\u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 </script>\n\u00A0 \u00A0 \u00A0 \u00A0 \u00A0 \u00A0 </body>\n\u00A0 \u00A0 \u00A0 \u00A0 </html>");
+            apiBaseUrl = host ? "https://".concat(host).concat(normalizedStage) : "https://fallback.api.com";
+            dynamicSpec = JSON.parse(JSON.stringify(openApiSpecObject));
+            dynamicSpec.servers[0].url = apiBaseUrl;
+            specJsonString = JSON.stringify(dynamicSpec);
+            finalHtml = "<!DOCTYPE html>\n        <html lang=\"en\">\n            <head>\n                <meta charset=\"UTF-8\">\n                <title>Quiztopia API Documentation</title>\n                <link rel=\"stylesheet\" type=\"text/css\" href=\"https://cdnjs.cloudflare.com/ajax/libs/swagger-ui/3.52.0/swagger-ui.css\" >\n                <style>\n                    body { margin: 0; padding: 0; background-color: #FAFAFA; }\n                    .swagger-ui .topbar { background-color: #333; }\n                    .swagger-ui .topbar .download-url-wrapper { display: none; }\n                    .swagger-ui .info .title { font-size: 2em; color: #4CAF50; }\n                </style>\n            </head>\n            <body>\n                <div id=\"swagger-ui\"></div>\n                \n                <script src=\"https://cdnjs.cloudflare.com/ajax/libs/swagger-ui/3.52.0/swagger-ui-bundle.js\"></script>\n                <script src=\"https://cdnjs.cloudflare.com/ajax/libs/swagger-ui/3.52.0/swagger-ui-standalone-preset.js\"></script>\n                \n                <script>\n                    const swaggerSpec = ".concat(specJsonString, "; \n                    \n                    SwaggerUIBundle({\n                        spec: swaggerSpec,\n                        dom_id: '#swagger-ui',\n                        presets: [ \n                            SwaggerUIBundle.presets.apis, \n                            SwaggerUIStandalonePreset \n                        ],\n                        layout: \"StandaloneLayout\", \n                        deepLinking: true, \n                        defaultModelsExpandDepth: -1,\n                        docExpansion: 'none', \n                    });\n                </script>\n            </body>\n        </html>");
             return [2 /*return*/, {
                     statusCode: 200,
                     headers: { 'Content-Type': 'text/html' },
