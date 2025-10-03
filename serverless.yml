@@ -1,5 +1,8 @@
 service: quiztopia-api
-frameworkVersion: "3"
+frameworkVersion: "4"
+
+plugins:
+  - serverless-dotenv-plugin
 
 provider:
   name: aws
@@ -10,7 +13,15 @@ provider:
   timeout: 10
   environment:
     TABLE_NAME: ${self:custom.tableName}
-    JWT_SECRET: "your-super-secret-key" # IMPORTANT: CHANGE THIS IN PRODUCTION
+    JWT_SECRET: ${env:JWT_SECRET}
+  httpApi: 
+    authorizers:
+      auth: 
+        type: request
+        functionName: auth 
+        identitySource: $request.header.Authorization
+        resultTtlInSeconds: 0 
+        payloadVersion: '2.0'
   iam:
     role:
       statements:
@@ -83,19 +94,23 @@ functions:
     events:
       - httpApi:
           path: /quizzes/{quizId}
-          method: delete
+          method: DELETE
+          authorizer: 
+            name: auth
+  auth: 
+    handler: src/auth/authorizer.handler
 
   submitScore:
-    handler: src/leaderboard/handler.submitScoreHandler
+    handler: src/quizzes/handler.registerScoreHandler 
     events:
       - httpApi:
-          path: /leaderboard/{quizId}
+          path: /quizzes/{quizId}/score
           method: post
   getLeaderboard:
-    handler: src/leaderboard/handler.getLeaderboardHandler
+    handler: src/quizzes/handler.getLeaderboardHandler
     events:
       - httpApi:
-          path: /leaderboard/{quizId}
+          path: /quizzes/{quizId}/leaderboard
           method: get
 
   swagger:

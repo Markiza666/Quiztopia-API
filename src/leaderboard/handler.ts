@@ -1,4 +1,4 @@
-import { APIGatewayProxyResult } from 'aws-lambda';
+import { APIGatewayProxyResult, APIGatewayProxyEvent } from 'aws-lambda';
 import middy from '@middy/core';
 import httpJsonBodyParser from '@middy/http-json-body-parser';
 import httpErrorHandler from '@middy/http-error-handler';
@@ -40,26 +40,27 @@ async function submitScore(event: AuthenticatedEvent): Promise<APIGatewayProxyRe
 }
 
 // Handler to get the leaderboard for a quiz
-async function getLeaderboard(event: AuthenticatedEvent): Promise<APIGatewayProxyResult> {
-  const { quizId } = event.pathParameters as any;
+async function getLeaderboard(event: APIGatewayProxyEvent): Promise<APIGatewayProxyResult> {
+  const { quizId } = event.pathParameters as any;
+  
+  const command = new QueryCommand({
+    TableName: TABLE_NAME,
+    IndexName: 'GSI1', // 
+    KeyConditionExpression: 'GSI1PK = :gsi1pk AND begins_with(GSI1SK, :gsi1skPrefix)',
+    ExpressionAttributeValues: {
+      ':gsi1pk': `QUIZ#${quizId}`, // 
+      ':gsi1skPrefix': `SCORE#`, // 
+    },
+    ScanIndexForward: false, // 
+    Limit: 10, //
+  });
+  
+  const { Items: topScores } = await docClient.send(command);
 
-  const command = new QueryCommand({
-    TableName: TABLE_NAME,
-    IndexName: 'GSI1',
-    KeyConditionExpression: 'GSI1PK = :gsi1pk',
-    ExpressionAttributeValues: {
-      ':gsi1pk': `QUIZ#${quizId}`,
-    },
-    // We want the highest score first
-    ScanIndexForward: false,
-    Limit: 100,
-  });
-  const { Items: scores } = await docClient.send(command);
-
-  return {
-    statusCode: 200,
-    body: JSON.stringify(scores),
-  };
+  return {
+    statusCode: 200,
+    body: JSON.stringify(topScores),
+  };
 }
 
 // Middy wrappers

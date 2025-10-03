@@ -1,0 +1,25 @@
+meta {
+  name: Questions
+  type: http
+  seq: 1
+}
+
+post {
+  url: https://w7mmxlmdaj.execute-api.eu-north-1.amazonaws.com/quizzes/5c986952-b3f5-4f50-b577-78ecfc65275d/questions
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiJkZmMzN2ZjNy1kOGVlLTRhNjktOTQ5YS05ODU0M2ExYmY0YTUiLCJ1c2VybmFtZSI6Ik1hcmtpemFUZXN0IiwiaWF0IjoxNzU5NTI1NDUxLCJleHAiOjE3NTk1MjkwNTF9.aU0ZN3jxr1KKRafrQMLz5tv5CW6JEaDcxug_lO-QnaA
+}
+
+body:json {
+  {
+      "questionText": "Vi fdgbx är Västerbottens landskapsblomma?",
+      "options": ["rg", "Fjert", "Hägg"],
+      "correctAnswer": 1, 
+      "latitude": 63.8258,     
+      "longitude": 20.2630     
+  }
+}
