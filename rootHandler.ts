@@ -11,8 +11,8 @@ import {
     deleteQuizHandler
 } from './src/quizzes/handler';
 import {
-    submitScoreHandler,
-    getLeaderboardHandler
+    registerQuizScoreHandler,
+    getLeaderboardHandler
 } from './src/leaderboard/handler';
 import { swaggerHandler } from './swaggerEntry';
 
@@ -25,7 +25,7 @@ export {
     getQuizQuestionsHandler,
     createQuizQuestionHandler,
     deleteQuizHandler,
-    submitScoreHandler,
+    registerQuizScoreHandler,
     getLeaderboardHandler,
     swaggerHandler
 };

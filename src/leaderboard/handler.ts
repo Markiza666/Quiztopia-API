@@ -13,17 +13,18 @@ async function submitScore(event: AuthenticatedEvent): Promise<APIGatewayProxyRe
     const { quizId } = event.pathParameters as any;
     const { score } = event.body as any;
     const userId = event.auth?.userId;
-    const username = event.auth?.username; // Använd username från auth-middlewaret
+    const username = event.auth?.username; 
 
-    if (!score || typeof score !== 'number' || score < 0) {
-        throw new createError.BadRequest('A valid, non-negative score is required');
+    // Validering för poäng: måste vara ett nummer OCH 0 eller större
+    if (typeof score !== 'number' || score < 0) { 
+        throw new createError.BadRequest('Valid score is required (must be 0 or greater)');
     }
     
     // Vi använder UpdateCommand för att garantera att endast HÖGRE poäng sparas
     const command = new UpdateCommand({
         TableName: TABLE_NAME,
         Key: {
-            PK: `SCORE#${quizId}`, // Använd PK/SK för den specifika posten
+            PK: `QUIZ#${quizId}`, // Ändrad till QUIZ#<quizId> för att matcha ditt schema
             SK: `USER#${userId}`,
         },
         UpdateExpression: 'SET score = :newScore, #uName = :username, recordedAt = :now, GSI1PK = :gsi1pk, GSI1SK = :gsi1sk', 
@@ -39,8 +40,7 @@ async function submitScore(event: AuthenticatedEvent): Promise<APIGatewayProxyRe
             ':username': username || 'Okänd Spelare', 
             ':now': new Date().toISOString(),
             ':gsi1pk': `QUIZ#${quizId}`, 
-            // För att GSI1SK ska sortera korrekt och vara unik, måste vi inkludera userId
-            // Poängen måste vara först i strängen (e.g., SCORE#00600#user-id) för att sortera bra
+            // Noll-padding (padStart) är bra för att säkerställa korrekt sortering
             ':gsi1sk': `SCORE#${String(score).padStart(5, '0')}#${userId}`, 
         },
         ReturnValues: 'ALL_NEW',
@@ -53,7 +53,6 @@ async function submitScore(event: AuthenticatedEvent): Promise<APIGatewayProxyRe
             body: JSON.stringify({ message: 'Score successfully registered/updated to high score.' }),
         };
     } catch (error) {
-        // Fånga felet som kastas om ConditionExpression misslyckas
         if (typeof error === 'object' && error !== null && 'name' in error && (error as any).name === 'ConditionalCheckFailedException') {
             return {
                 statusCode: 409, // 409 Conflict är lämpligt här
@@ -63,6 +62,7 @@ async function submitScore(event: AuthenticatedEvent): Promise<APIGatewayProxyRe
         throw error;
     }
 }
+
 
 // Handler to get the leaderboard for a quiz
 async function getLeaderboard(event: APIGatewayProxyEvent): Promise<APIGatewayProxyResult> {
@@ -89,7 +89,7 @@ async function getLeaderboard(event: APIGatewayProxyEvent): Promise<APIGatewayPr
 }
 
 // Middy wrappers
-export const submitScoreHandler = middy(submitScore)
+export const registerQuizScoreHandler = middy(submitScore)
   .use(authMiddleware())
   .use(httpJsonBodyParser())
   .use(httpErrorHandler());

@@ -89,7 +89,7 @@ functions:
     handler: rootHandler.createQuizQuestionHandler
     events:
       - httpApi:
-          path: /quizzes/{quizId}/questions
+          path: /quizzes/{quizId}/questions 
           method: post
   deleteQuiz:
     handler: rootHandler.deleteQuizHandler

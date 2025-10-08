@@ -4,9 +4,7 @@ import httpJsonBodyParser from '@middy/http-json-body-parser';
 import httpErrorHandler from '@middy/http-error-handler';
 import createError from 'http-errors';
 import { v4 as uuid } from 'uuid';
-import { 
-    docClient, 
-    TABLE_NAME, 
+import {  
     GetCommand, 
     PutCommand, 
     QueryCommand, 
@@ -14,7 +12,8 @@ import {
     DeleteCommand 
 } from '../services/dynamodb'; 
 
-import { authMiddleware, AuthenticatedEvent } from '../middleware/auth';
+import { authMiddleware, AuthenticatedEvent } from "../middleware/auth";
+import { TABLE_NAME, docClient } from "../services/dynamodb";
 
 // --- HANDLERS ---
 
@@ -188,50 +187,51 @@ async function getQuizQuestions(event: APIGatewayProxyEvent): Promise<APIGateway
 
 async function createQuizQuestion(event: AuthenticatedEvent): Promise<APIGatewayProxyResult> {
     const { quizId } = event.pathParameters as any;
+    const { questionText, options, correctAnswer } = event.body as any;
+    const userId = event.auth?.userId;
     
-    const { questionText, options, correctAnswer, longitude, latitude } = event.body as any;
-    const userId = event.auth?.userId; 
+    const metadataKey = {
+        PK: `QUIZ#${quizId}`,
+        SK: `METADATA#${quizId}`, 
+    };
+
+    const getCommand = new GetCommand({
+        TableName: TABLE_NAME,
+        Key: metadataKey,
+    });
     
-    if (!questionText || !options || correctAnswer === undefined || !longitude || !latitude) {
-        throw new createError.BadRequest('Question text, options, correct answer, longitude, and latitude are required.');
+    const { Item: quizMetadata } = await docClient.send(getCommand);
+
+    if (!quizMetadata || quizMetadata.ownerId !== userId) {
+        throw new createError.NotFound('Quiz not found or you do not own it.');
     }
 
-    const getQuizCommand = new GetCommand({
-        TableName: TABLE_NAME,
-        Key: {
-            PK: `QUIZ#${quizId}`,
-            SK: `METADATA#${quizId}`,
-        },
-    });
-    const { Item: quiz } = await docClient.send(getQuizCommand);
-
-    if (!quiz || quiz.ownerId !== userId) {
-        console.error(`FORBIDDEN ERROR: Auktorisering misslyckades. Användare [${userId}] är inte ägare [${quiz?.ownerId}]`);
-        throw new createError.Forbidden('You are not allowed to add questions to this quiz');
+    if (!questionText || !Array.isArray(options) || options.length < 2 || typeof correctAnswer !== 'number') {
+        throw new createError.BadRequest('Missing required fields for question: questionText, options (min 2), and correctAnswer (index).');
     }
 
     const questionId = uuid();
-    const quizQuestion = {
+
+    const questionEntry = {
         PK: `QUIZ#${quizId}`,
-        SK: `QUESTION#${questionId}`,
-        
-        questionText: questionText,
-        options: options,
-        correctAnswer: correctAnswer,
-        longitude: longitude,
-        latitude: latitude,
-        createdAt: new Date().toISOString(), 
+        SK: `QUESTION#${questionId}`, 
+        ownerId: userId,
+        questionText,
+        options,
+        correctAnswer,
+        createdAt: new Date().toISOString(),
     };
 
     const putCommand = new PutCommand({
         TableName: TABLE_NAME,
-        Item: quizQuestion,
+        Item: questionEntry, 
     });
+    
     await docClient.send(putCommand);
 
     return {
         statusCode: 201,
-        body: JSON.stringify(quizQuestion),
+        body: JSON.stringify({ questionId, message: 'Question created successfully' }),
     };
 }
 
@@ -335,7 +335,6 @@ export const createQuizQuestionHandler = middy(createQuizQuestion)
 
 export const deleteQuizHandler = middy(deleteQuiz)
     .use(authMiddleware())
-    .use(httpJsonBodyParser())
     .use(httpErrorHandler());
 
 export const registerScoreHandler = middy(registerScore)

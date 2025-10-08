@@ -732,8 +732,8 @@ __export(rootHandler_exports, {
   getQuizQuestionsHandler: () => getQuizQuestionsHandler,
   getQuizzesHandler: () => getQuizzesHandler,
   loginHandler: () => loginHandler,
+  registerQuizScoreHandler: () => registerQuizScoreHandler,
   signupHandler: () => signupHandler,
-  submitScoreHandler: () => submitScoreHandler,
   swaggerHandler: () => swaggerHandler
 });
 module.exports = __toCommonJS(rootHandler_exports);
@@ -4538,42 +4538,41 @@ async function getQuizQuestions(event) {
 }
 async function createQuizQuestion(event) {
   const { quizId } = event.pathParameters;
-  const { questionText, options, correctAnswer, longitude, latitude } = event.body;
+  const { questionText, options, correctAnswer } = event.body;
   const userId = event.auth?.userId;
-  if (!questionText || !options || correctAnswer === void 0 || !longitude || !latitude) {
-    throw new import_http_errors3.default.BadRequest("Question text, options, correct answer, longitude, and latitude are required.");
-  }
-  const getQuizCommand = new import_lib_dynamodb.GetCommand({
+  const metadataKey = {
+    PK: `QUIZ#${quizId}`,
+    SK: `METADATA#${quizId}`
+  };
+  const getCommand = new import_lib_dynamodb.GetCommand({
     TableName: TABLE_NAME,
-    Key: {
-      PK: `QUIZ#${quizId}`,
-      SK: `METADATA#${quizId}`
-    }
+    Key: metadataKey
   });
-  const { Item: quiz } = await docClient.send(getQuizCommand);
-  if (!quiz || quiz.ownerId !== userId) {
-    console.error(`FORBIDDEN ERROR: Auktorisering misslyckades. Anv\xE4ndare [${userId}] \xE4r inte \xE4gare [${quiz?.ownerId}]`);
-    throw new import_http_errors3.default.Forbidden("You are not allowed to add questions to this quiz");
+  const { Item: quizMetadata } = await docClient.send(getCommand);
+  if (!quizMetadata || quizMetadata.ownerId !== userId) {
+    throw new import_http_errors3.default.NotFound("Quiz not found or you do not own it.");
+  }
+  if (!questionText || !Array.isArray(options) || options.length < 2 || typeof correctAnswer !== "number") {
+    throw new import_http_errors3.default.BadRequest("Missing required fields for question: questionText, options (min 2), and correctAnswer (index).");
   }
   const questionId = v4_default();
-  const quizQuestion = {
+  const questionEntry = {
     PK: `QUIZ#${quizId}`,
     SK: `QUESTION#${questionId}`,
+    ownerId: userId,
     questionText,
     options,
     correctAnswer,
-    longitude,
-    latitude,
     createdAt: (/* @__PURE__ */ new Date()).toISOString()
   };
   const putCommand = new import_lib_dynamodb.PutCommand({
     TableName: TABLE_NAME,
-    Item: quizQuestion
+    Item: questionEntry
   });
   await docClient.send(putCommand);
   return {
     statusCode: 201,
-    body: JSON.stringify(quizQuestion)
+    body: JSON.stringify({ questionId, message: "Question created successfully" })
   };
 }
 async function deleteQuiz(event) {
@@ -4648,7 +4647,7 @@ var getQuizzesHandler = core_default(getQuizzes).use(http_error_handler_default(
 var getQuizQuestionsHandler = core_default(getQuizQuestions).use(http_error_handler_default());
 var getQuizHandler = core_default(getQuiz).use(http_error_handler_default());
 var createQuizQuestionHandler = core_default(createQuizQuestion).use(authMiddleware()).use(http_json_body_parser_default()).use(http_error_handler_default());
-var deleteQuizHandler = core_default(deleteQuiz).use(authMiddleware()).use(http_json_body_parser_default()).use(http_error_handler_default());
+var deleteQuizHandler = core_default(deleteQuiz).use(authMiddleware()).use(http_error_handler_default());
 var registerScoreHandler = core_default(registerScore).use(authMiddleware()).use(http_json_body_parser_default()).use(http_error_handler_default());
 var getLeaderboardHandler = core_default(getLeaderboard).use(http_error_handler_default());
 
@@ -4660,14 +4659,14 @@ async function submitScore(event) {
   const { score } = event.body;
   const userId = event.auth?.userId;
   const username = event.auth?.username;
-  if (!score || typeof score !== "number" || score < 0) {
-    throw new import_http_errors4.default.BadRequest("A valid, non-negative score is required");
+  if (typeof score !== "number" || score < 0) {
+    throw new import_http_errors4.default.BadRequest("Valid score is required (must be 0 or greater)");
   }
   const command = new import_lib_dynamodb3.UpdateCommand({
     TableName: TABLE_NAME,
     Key: {
-      PK: `SCORE#${quizId}`,
-      // Använd PK/SK för den specifika posten
+      PK: `QUIZ#${quizId}`,
+      // Ändrad till QUIZ#<quizId> för att matcha ditt schema
       SK: `USER#${userId}`
     },
     UpdateExpression: "SET score = :newScore, #uName = :username, recordedAt = :now, GSI1PK = :gsi1pk, GSI1SK = :gsi1sk",
@@ -4681,8 +4680,7 @@ async function submitScore(event) {
       ":username": username || "Ok\xE4nd Spelare",
       ":now": (/* @__PURE__ */ new Date()).toISOString(),
       ":gsi1pk": `QUIZ#${quizId}`,
-      // För att GSI1SK ska sortera korrekt och vara unik, måste vi inkludera userId
-      // Poängen måste vara först i strängen (e.g., SCORE#00600#user-id) för att sortera bra
+      // Noll-padding (padStart) är bra för att säkerställa korrekt sortering
       ":gsi1sk": `SCORE#${String(score).padStart(5, "0")}#${userId}`
     },
     ReturnValues: "ALL_NEW"
@@ -4728,7 +4726,7 @@ async function getLeaderboard2(event) {
     body: JSON.stringify(topScores)
   };
 }
-var submitScoreHandler = core_default(submitScore).use(authMiddleware()).use(http_json_body_parser_default()).use(http_error_handler_default());
+var registerQuizScoreHandler = core_default(submitScore).use(authMiddleware()).use(http_json_body_parser_default()).use(http_error_handler_default());
 var getLeaderboardHandler2 = core_default(getLeaderboard2).use(http_error_handler_default());
 
 // swaggerEntry.ts
@@ -5056,8 +5054,8 @@ async function swaggerHandler(event) {
   getQuizQuestionsHandler,
   getQuizzesHandler,
   loginHandler,
+  registerQuizScoreHandler,
   signupHandler,
-  submitScoreHandler,
   swaggerHandler
 });
 /*! Bundled license information:
