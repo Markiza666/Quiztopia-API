@@ -10,13 +10,13 @@
     "strict": true,
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
-    "outDir": ".dist",
-    "rootDir": "./",
     "allowSyntheticDefaultImports": true
   },
   "include": [
-    "src/**/*"
-, "swaggerEntry.ts"  ],
+    "src/**/*.ts", 
+    "swaggerEntry.ts" ,
+    "rootHandler.ts" 
+  ],
   "exclude": [
     "node_modules"
   ]

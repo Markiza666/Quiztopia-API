@@ -1,0 +1,19 @@
+{
+  "name": "quiztopia-api",
+  "version": "1.0.0",
+  "description": "Quiztopia API built with Serverless Framework and TypeScript",
+  "main": "index.ts",
+  "scripts": {
+    "deploy": "node_modules\\.bin\\serverless deploy",
+    "deploy:dev": "npm run deploy -- --stage dev",
+    "remove": "node_modules\\.bin\\serverless remove",
+    "start": "node_modules\\.bin\\serverless offline",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "tsc"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {}
+}

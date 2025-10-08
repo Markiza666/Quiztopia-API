@@ -1,0 +1,17 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+export const swaggerHandler = exports.getLeaderboardHandler = exports.submitScoreHandler = exports.deleteQuizHandler = exports.createQuizQuestionHandler = exports.getQuizQuestionsHandler = exports.getQuizzesHandler = exports.createQuizHandler = exports.loginHandler = exports.signupHandler = void 0;
+import { signupHandler, loginHandler } from "./src/auth/handler";
+Object.defineProperty(exports, "signupHandler", { enumerable: true, get: function () { return signupHandler; } });
+Object.defineProperty(exports, "loginHandler", { enumerable: true, get: function () { return loginHandler; } });
+import { createQuizHandler, getQuizzesHandler, getQuizQuestionsHandler, createQuizQuestionHandler, deleteQuizHandler } from "./src/quizzes/handler";
+Object.defineProperty(exports, "createQuizHandler", { enumerable: true, get: function () { return createQuizHandler; } });
+Object.defineProperty(exports, "getQuizzesHandler", { enumerable: true, get: function () { return getQuizzesHandler; } });
+Object.defineProperty(exports, "getQuizQuestionsHandler", { enumerable: true, get: function () { return getQuizQuestionsHandler; } });
+Object.defineProperty(exports, "createQuizQuestionHandler", { enumerable: true, get: function () { return createQuizQuestionHandler; } });
+Object.defineProperty(exports, "deleteQuizHandler", { enumerable: true, get: function () { return deleteQuizHandler; } });
+import { submitScoreHandler, getLeaderboardHandler } from "./src/leaderboard/handler";
+Object.defineProperty(exports, "submitScoreHandler", { enumerable: true, get: function () { return submitScoreHandler; } });
+Object.defineProperty(exports, "getLeaderboardHandler", { enumerable: true, get: function () { return getLeaderboardHandler; } });
+import { swaggerHandler } from "./swaggerEntry";
+Object.defineProperty(exports, "swaggerHandler", { enumerable: true, get: function () { return swaggerHandler; } });

@@ -1,5 +1,5 @@
 service: quiztopia-api
-frameworkVersion: "3"
+frameworkVersion: "4"
 
 provider:
   name: aws
@@ -7,10 +7,11 @@ provider:
   region: eu-north-1
   stage: dev
   memorySize: 128
-  timeout: 10
+  timeout: 11
   environment:
-    TABLE_NAME: ${self:custom.tableName}
-    JWT_SECRET: "my-super-secret-key" # IMPORTANT: CHANGE THIS IN PRODUCTION
+    TABLE_NAME: ${self:service}-${sls:stage}-quiz-table
+    JWT_SECRET: ${ssm:/quiztopia/${sls:stage}/jwt-secret, 'my-super-secret-default-key'}
+
   iam:
     role:
       statements:
@@ -22,105 +23,103 @@ provider:
             - "dynamodb:DeleteItem"
             - "dynamodb:Query"
             - "dynamodb:Scan"
+            - dynamodb:BatchWriteItem
           Resource:
-            - "arn:aws:dynamodb:${self:provider.region}:*:table/${self:custom.tableName}"
-            - "arn:aws:dynamodb:${self:provider.region}:*:table/${self:custom.tableName}/index/*"
+            - Fn::GetAtt: [ QuiztopiaTable, Arn ] 
+            - Fn::Join:
+              - '/'
+              - - Fn::GetAtt: [ QuiztopiaTable, Arn ]
+                - '*'
 
 custom:
-  tableName: quiztopia-table-${self:provider.stage}
-  esbuild:
-    bundle: true
-    minify: false
-    sourcemap: true
-    exclude:
-      - 'aws-sdk'
-    entrypoints:
-      signup: src/auth/handler.ts
-      login: src/auth/handler.ts
-      createQuiz: src/quizzes/handler.ts
-      getQuizzes: src/quizzes/handler.ts
-      getQuizQuestions: src/quizzes/handler.ts
-      createQuizQuestion: src/quizzes/handler.ts
-      deleteQuiz: src/quizzes/handler.ts
-      submitScore: src/leaderboard/handler.ts
-      getLeaderboard: src/leaderboard/handler.ts
-      swaggerHandler: swaggerEntry.ts
+  tableName: ${self:service}-${self:provider.stage}-quiz-table # Använder samma namn som i provider.environment
     
 package:
   individually: true
-  include: 
-    - 'static/**'
   patterns:
+    - '!**/*' 
+    - 'dist/**' 
+    - 'rootHandler.js' 
+    - 'rootHandler.js.map' 
     - 'swaggerEntry.js'
     - 'swaggerEntry.js.map'
+    - 'static/**'
+    - '!handler.js'
+    - '!handler.js.map'
 
 functions:
   signup:
-    handler: src/auth/handler.signupHandler
+    handler: rootHandler.signupHandler
     events:
       - httpApi:
           path: /signup
           method: post
   login:
-    handler: src/auth/handler.loginHandler
+    handler: rootHandler.loginHandler
     events:
       - httpApi:
           path: /login
           method: post
 
   createQuiz:
-    handler: src/quizzes/handler.createQuizHandler
+    handler: rootHandler.createQuizHandler
     events:
       - httpApi:
           path: /quizzes
           method: post
   getQuizzes:
-    handler: src/quizzes/handler.getQuizzesHandler
+    handler: rootHandler.getQuizzesHandler
     events:
       - httpApi:
           path: /quizzes
           method: get
+  getQuizById: 
+    handler: rootHandler.getQuizHandler 
+    events:
+      - httpApi:
+          path: /quizzes/{quizId}
+          method: get
   getQuizQuestions:
-    handler: src/quizzes/handler.getQuizQuestionsHandler
+    handler: rootHandler.getQuizQuestionsHandler
     events:
       - httpApi:
           path: /quizzes/{quizId}/questions
           method: get
   createQuizQuestion:
-    handler: src/quizzes/handler.createQuizQuestionHandler
+    handler: rootHandler.createQuizQuestionHandler
     events:
       - httpApi:
           path: /quizzes/{quizId}/questions
           method: post
   deleteQuiz:
-    handler: src/quizzes/handler.deleteQuizHandler
+    handler: rootHandler.deleteQuizHandler
     events:
       - httpApi:
           path: /quizzes/{quizId}
           method: delete
 
   submitScore:
-    handler: src/leaderboard/handler.submitScoreHandler
+    handler: rootHandler.submitScoreHandler
     events:
       - httpApi:
           path: /leaderboard/{quizId}
           method: post
   getLeaderboard:
-    handler: src/leaderboard/handler.getLeaderboardHandler
+    handler: rootHandler.getLeaderboardHandler
     events:
       - httpApi:
           path: /leaderboard/{quizId}
           method: get
 
   swaggerHandler:
-    handler: swaggerEntry.swaggerHandler
+    handler: rootHandler.swaggerHandler
     events:
       - httpApi:
           path: /swagger
           method: GET
-      # - httpApi:
-      #     path: /spec.json
-      #     method: GET
+      - httpApi:
+          path: /spec.json
+          method: GET
 
 resources:
   Resources:
@@ -152,4 +151,3 @@ resources:
             Projection:
               ProjectionType: ALL
         BillingMode: PAY_PER_REQUEST
-        

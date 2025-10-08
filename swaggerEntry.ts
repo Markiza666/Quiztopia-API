@@ -164,6 +164,42 @@ const openApiSpecObject = {
         responses: { 200: { description: "List of questions" } },
       },
     },
+
+    "/quizzes/{quizId}": {
+      get: {
+        summary: "Get Single Quiz (Public)", 
+        description: "Retrieves metadata for a specific quiz.",
+        tags: ["Quizzes"],
+        parameters: [
+          {
+            name: "quizId",
+            in: "path",
+            required: true,
+            schema: { type: "string", format: "uuid" },
+          },
+        ],
+        responses: { 200: { description: "Quiz metadata" }, 404: { description: "Quiz not found" } },
+      },
+      delete: {
+        summary: "Delete Quiz (Protected, Owner only)", // OBS! Ändra nummer om det behövs
+        description: "Deletes a quiz and all associated questions/scores. Requires valid JWT AND user must be the quiz owner.",
+        tags: ["Quizzes"],
+        security: [{ bearerAuth: [] }],
+        parameters: [
+          {
+            name: "quizId",
+            in: "path",
+            required: true,
+            schema: { type: "string", format: "uuid" },
+          },
+        ],
+        responses: { 
+          204: { description: "Quiz successfully deleted (No Content)" },
+          403: { description: "Forbidden: You do not own this quiz" },
+          404: { description: "Quiz not found" }
+        },
+      },
+    },
     
     "/leaderboard/{quizId}": {
       post: {
@@ -233,21 +269,18 @@ const openApiSpecObject = {
 // --- 2. HANDLER FUNCTION ---
 export async function swaggerHandler(event: APIGatewayProxyEvent): Promise<APIGatewayProxyResult> {
     
-    // Check if the request is for the raw JSON specification or the HTML UI
-    // const path = event.path ?? '';
-    // const isJsonRequest = path.endsWith('/spec.json'); 
+    const pathToCheck = event.path || ''; 
+    const isJsonRequest = pathToCheck.endsWith('/spec.json');
 
     // --- 3. ROBUST HOSTNAME RETRIEVAL ---
-    // Safely determines the Host URL, prioritizing reliable headers used by API Gateway.
     const stage = event.requestContext?.stage ?? '';
-    
+    const normalizedStage = (stage === '$default' || stage === '') ? '' : `/${stage}`;
     const host = event.headers?.['X-Forwarded-Host'] || 
                  event.requestContext?.domainName || 
                  event.headers?.Host || 
                  ''; 
 
-    const normalizedStage = (stage === '$default' || stage === '') ? '' : `/${stage}`; 
-    const apiBaseUrl = host ? `https://${host}${normalizedStage}` : `https://fallback.api.com`; 
+    const apiBaseUrl = host ? `https://${host}${normalizedStage}` : `https://fallback.api.com`;  
     
     // --- 1. DYNAMICALLY UPDATE THE SERVER URL IN THE SPEC ---
     // We deep clone the spec object to avoid mutating the original.
@@ -256,11 +289,19 @@ export async function swaggerHandler(event: APIGatewayProxyEvent): Promise<APIGa
 
     // 2. Convert the spec object to a JSON string for embedding in HTML
     const specJsonString = JSON.stringify(dynamicSpec); 
+    
+    if (isJsonRequest) {
+        return {
+            statusCode: 200,
+            headers: { 'Content-Type': 'application/json' },
+            body: specJsonString, // Denna variabel är nu deklarerad!
+        };
+    }
 
     // --- 3. RENDER THE HTML PAGE WITH SWAGGER UI ---
     // The HTML includes embedded Swagger UI with custom styling.
     // We use a CDN for Swagger UI assets to simplify deployment.
-    const finalHtml = `<!DOCTYPE html>
+    let finalHtml = `<!DOCTYPE html>
         <html lang="en">
             <head>
                 <meta charset="UTF-8">
@@ -297,6 +338,8 @@ export async function swaggerHandler(event: APIGatewayProxyEvent): Promise<APIGa
                 </script>
             </body>
         </html>`;
+    
+    finalHtml = finalHtml.replace('YOUR_API_BASE_URL', apiBaseUrl); 
 
     return {
         statusCode: 200,
