@@ -18,7 +18,7 @@ export const TABLE_NAME = tableName as string;
 const client = new DynamoDBClient({});
 export const docClient = DynamoDBDocumentClient.from(client);
 
-export {  
+export { 
     GetCommand, 
     PutCommand, 
     QueryCommand, 

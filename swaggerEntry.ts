@@ -5,264 +5,288 @@ import { APIGatewayProxyEvent, APIGatewayProxyResult } from 'aws-lambda';
 // or corrupted line endings) being introduced by the bundler/runtime environment, 
 // which has been the root cause of the "Parser error on line 8".
 const openApiSpecObject = {
-  // Information om API:et
-  openapi: "3.0.0",
-  info: {
-    title: "Quiztopia API - Serverless Project",
-    version: "1.0.0",
-    description: "The API for a geo-quiz application built with Serverless, TypeScript, and DynamoDB (Single Table Design). Includes all mandatory (VG) requirements like JWT auth and Leaderboard.",
-  },
-  
-  // Dynamic SERVER URL (will be replaced in handler)
-  servers: [
-    {
-      url: "DYNAMIC_API_BASE_URL",
-      description: "Live API Gateway Endpoint",
-    },
-  ],
-  
-  // API ENDPOINTS
-  paths: {
-    "/signup": {
-      post: {
-        summary: "1. User Registration",
-        description: "Registers a new user.",
-        tags: ["Authentication"],
-        requestBody: {
-          required: true,
-          content: {
-            "application/json": {
-              schema: {
-                type: "object",
-                properties: {
-                  username: { type: "string", example: "testuser" },
-                  password: { type: "string", example: "securepassword123" },
-                },
-                required: ["username", "password"],
-              },
-            },
-          },
-        },
-        responses: {
-          201: { description: "User created successfully" },
-        },
-      },
+    // Information om API:et
+    openapi: "3.0.0",
+    info: {
+        title: "Quiztopia API - Serverless Project",
+        version: "1.0.0",
+        description: "The API for a geo-quiz application built with Serverless, TypeScript, and DynamoDB (Single Table Design). Includes all mandatory (VG) requirements like JWT auth and Leaderboard.",
     },
     
-    "/login": {
-      post: {
-        summary: "2. User Login",
-        description: "Authenticates a user and returns a JSON Web Token (JWT).",
-        tags: ["Authentication"],
-        requestBody: {
-          required: true,
-          content: {
-            "application/json": {
-              schema: {
-                type: "object",
-                properties: {
-                  username: { type: "string", example: "testuser" },
-                  password: { type: "string", example: "securepassword123" },
-                },
-                required: ["username", "password"],
-              },
-            },
-          },
+    // Dynamic SERVER URL (will be replaced in handler)
+    servers: [
+        {
+            url: "DYNAMIC_API_BASE_URL",
+            description: "Live API Gateway Endpoint",
         },
-        responses: {
-          200: {
-            description: "Successfully logged in",
+    ],
+    
+    // API ENDPOINTS
+    paths: {
+        "/signup": {
+            post: {
+                summary: "1. User Registration",
+                description: "Registers a new user.",
+                tags: ["Authentication"],
+                requestBody: {
+                    required: true,
+                    content: {
+                        "application/json": {
+                            schema: {
+                                type: "object",
+                                properties: {
+                                    username: { type: "string", example: "testuser" },
+                                    password: { type: "string", example: "securepassword123" },
+                                },
+                                required: [
+                                    "username", 
+                                    "password"
+                                ],
+                            },
+                        },
+                    },
+                },
+                responses: {
+                201: { description: "User created successfully" },
+                },
+            },
+        },
+        
+        "/login": {
+            post: {
+                summary: "2. User Login",
+                description: "Authenticates a user and returns a JSON Web Token (JWT).",
+                tags: ["Authentication"],
+                requestBody: {
+                required: true,
+                content: {
+                    "application/json": {
+                        schema: {
+                            type: "object",
+                            properties: {
+                                username: { type: "string", example: "testuser" },
+                                password: { type: "string", example: "securepassword123" },
+                            },
+                            required: ["username", "password"],
+                        },
+                    },
+                },
+            },
+            responses: {
+                200: {
+                    description: "Successfully logged in",
+                    content: {
+                        "application/json": {
+                            schema: {
+                                type: "object",
+                                properties: {
+                                    token: { type: "string", description: "Your access token" },
+                                },
+                            },
+                        },
+                    },
+                },
+                401: { description: "Invalid credentials" },
+                },
+            },
+        },
+        
+        "/quizzes": {
+            post: {
+                summary: "3. Create Quiz (Protected)",
+                description: "Creates a new quiz. Requires valid JWT.",
+                tags: ["Quizzes"],
+                security: [{ bearerAuth: [] }],
+                requestBody: {
+                    required: true,
+                    content: {
+                        "application/json": {
+                            schema: {
+                                type: "object",
+                                properties: {
+                                    title: { 
+                                        type: "string", 
+                                        example: "The Great Stockholm Quiz" 
+                                    },
+                                },
+                            },
+                        },
+                    },
+                },
+                responses: { 201: { description: "Quiz created" } },
+            },
+            get: {
+                summary: "4. Get All Quizzes (Public)",
+                description: "Retrieves a list of all existing quizzes.",
+                tags: ["Quizzes"],
+                responses: { 200: { description: "List of quizzes" } },
+            },
+        },
+        
+        "/quizzes/{quizId}/questions": {
+        post: {
+            summary: "5. Add Question to Quiz (Protected, Owner only)",
+            description: "Adds a new question to a quiz. Requires valid JWT AND user must be the quiz owner.",
+            tags: ["Quizzes"],
+            security: [{ bearerAuth: [] }],
+            parameters: [
+            {
+                name: "quizId",
+                in: "path",
+                required: true,
+                schema: { type: "string", format: "uuid" },
+            },
+            ],
+            requestBody: {
+            required: true,
             content: {
-              "application/json": {
+                "application/json": {
                 schema: {
-                  type: "object",
-                  properties: {
-                    token: { type: "string", description: "Your access token" },
-                  },
+                    type: "object",
+                    properties: {
+                    question: { type: "string", example: "What famous statue is located here?" },
+                    answer: { type: "string", example: "The little mermaid" },
+                    longitude: { type: "number", example: 12.593000 },
+                    latitude: { type: "number", example: 55.688000 },
+                    },
                 },
-              },
-            },
-          },
-          401: { description: "Invalid credentials" },
-        },
-      },
-    },
-    
-    "/quizzes": {
-      post: {
-        summary: "3. Create Quiz (Protected)",
-        description: "Creates a new quiz. Requires valid JWT.",
-        tags: ["Quizzes"],
-        security: [{ bearerAuth: [] }],
-        requestBody: {
-          required: true,
-          content: {
-            "application/json": {
-              schema: {
-                type: "object",
-                properties: {
-                  title: { type: "string", example: "The Great Stockholm Quiz" },
                 },
-              },
             },
-          },
-        },
-        responses: { 201: { description: "Quiz created" } },
-      },
-      get: {
-        summary: "4. Get All Quizzes (Public)",
-        description: "Retrieves a list of all existing quizzes.",
-        tags: ["Quizzes"],
-        responses: { 200: { description: "List of quizzes" } },
-      },
-    },
-    
-    "/quizzes/{quizId}/questions": {
-      post: {
-        summary: "5. Add Question to Quiz (Protected, Owner only)",
-        description: "Adds a new question to a quiz. Requires valid JWT AND user must be the quiz owner.",
-        tags: ["Quizzes"],
-        security: [{ bearerAuth: [] }],
-        parameters: [
-          {
-            name: "quizId",
-            in: "path",
-            required: true,
-            schema: { type: "string", format: "uuid" },
-          },
-        ],
-        requestBody: {
-          required: true,
-          content: {
-            "application/json": {
-              schema: {
-                type: "object",
-                properties: {
-                  question: { type: "string", example: "What famous statue is located here?" },
-                  answer: { type: "string", example: "The little mermaid" },
-                  longitude: { type: "number", example: 12.593000 },
-                  latitude: { type: "number", example: 55.688000 },
-                },
-              },
             },
-          },
+            responses: { 201: { description: "Question added" } },
         },
-        responses: { 201: { description: "Question added" } },
-      },
-      get: {
-        summary: "6. Get Quiz Questions (Public)",
-        description: "Retrieves all questions for a specific quiz.",
-        tags: ["Quizzes"],
-        parameters: [
-          {
-            name: "quizId",
-            in: "path",
-            required: true,
-            schema: { type: "string", format: "uuid" },
-          },
-        ],
-        responses: { 200: { description: "List of questions" } },
-      },
-    },
+        get: {
+            summary: "6. Get Quiz Questions (Public)",
+            description: "Retrieves all questions for a specific quiz.",
+            tags: ["Quizzes"],
+            parameters: [
+            {
+                name: "quizId",
+                in: "path",
+                required: true,
+                schema: { type: "string", format: "uuid" },
+            },
+            ],
+            responses: { 200: { description: "List of questions" } },
+        },
+        },
 
-    "/quizzes/{quizId}": {
-      get: {
-        summary: "Get Single Quiz (Public)", 
-        description: "Retrieves metadata for a specific quiz.",
-        tags: ["Quizzes"],
-        parameters: [
-          {
-            name: "quizId",
-            in: "path",
-            required: true,
-            schema: { type: "string", format: "uuid" },
-          },
-        ],
-        responses: { 200: { description: "Quiz metadata" }, 404: { description: "Quiz not found" } },
-      },
-      delete: {
-        summary: "Delete Quiz (Protected, Owner only)", // OBS! Ändra nummer om det behövs
-        description: "Deletes a quiz and all associated questions/scores. Requires valid JWT AND user must be the quiz owner.",
-        tags: ["Quizzes"],
-        security: [{ bearerAuth: [] }],
-        parameters: [
-          {
-            name: "quizId",
-            in: "path",
-            required: true,
-            schema: { type: "string", format: "uuid" },
-          },
-        ],
-        responses: { 
-          204: { description: "Quiz successfully deleted (No Content)" },
-          403: { description: "Forbidden: You do not own this quiz" },
-          404: { description: "Quiz not found" }
+        "/quizzes/{quizId}": {
+            get: {
+                summary: "Get Single Quiz (Public)", 
+                description: "Retrieves metadata for a specific quiz.",
+                tags: ["Quizzes"],
+                parameters: [
+                    {
+                        name: "quizId",
+                        in: "path",
+                        required: true,
+                        schema: { 
+                            type: "string", 
+                            format: "uuid" 
+                        },
+                    },
+                ],
+                responses: { 
+                    200: { description: "Quiz metadata" }, 
+                    404: { description: "Quiz not found" } },
+            },
+            delete: {
+                summary: "Delete Quiz (Protected, Owner only)", // OBS! Ändra nummer om det behövs
+                description: "Deletes a quiz and all associated questions/scores. Requires valid JWT AND user must be the quiz owner.",
+                tags: ["Quizzes"],
+                security: [{ bearerAuth: [] }],
+                parameters: [
+                    {
+                        name: "quizId",
+                        in: "path",
+                        required: true,
+                        schema: { 
+                            type: "string", 
+                            format: "uuid" 
+                        },
+                    },
+                ],
+                responses: { 
+                204: { description: "Quiz successfully deleted (No Content)" },
+                403: { description: "Forbidden: You do not own this quiz" },
+                404: { description: "Quiz not found" }
+                },
+            },
         },
-      },
+        
+        "/leaderboard/{quizId}": {
+            post: {
+                summary: "7. Submit Score (Protected)",
+                description: "Submits a user's score for a quiz. Requires valid JWT.",
+                tags: ["Leaderboard"],
+                security: [{ bearerAuth: [] }],
+                parameters: [
+                    {
+                        name: "quizId",
+                        in: "path",
+                        required: true,
+                        schema: { 
+                            type: "string", 
+                            format: "uuid" 
+                        },
+                    },
+                ],
+                requestBody: {
+                    required: true,
+                    content: {
+                        "application/json": {
+                            schema: {
+                                type: "object",
+                                properties: {
+                                    score: {
+                                        type: "number",
+                                        example: 500,
+                                        description: "The final score achieved in the quiz",
+                                    },
+                                },
+                            },
+                        },
+                    },
+                },
+                responses: { 
+                    201: { description: "Score submitted successfully" } 
+                },
+            },
+            get: {
+                summary: "8. Get Leaderboard (Public)",
+                description: "Retrieves the leaderboard for a specific quiz (Top 100 highest scores first).",
+                tags: ["Leaderboard"],
+                parameters: [
+                    {
+                        name: "quizId",
+                        in: "path",
+                        required: true,
+                        schema: { 
+                            type: "string", 
+                            format: "uuid" 
+                        },
+                    },
+                ],
+                responses: { 
+                    200: { description: "Leaderboard list of user scores" } 
+                },
+            },
+        },
     },
     
-    "/leaderboard/{quizId}": {
-      post: {
-        summary: "7. Submit Score (Protected)",
-        description: "Submits a user's score for a quiz. Requires valid JWT.",
-        tags: ["Leaderboard"],
-        security: [{ bearerAuth: [] }],
-        parameters: [
-          {
-            name: "quizId",
-            in: "path",
-            required: true,
-            schema: { type: "string", format: "uuid" },
-          },
-        ],
-        requestBody: {
-          required: true,
-          content: {
-            "application/json": {
-              schema: {
-                type: "object",
-                properties: {
-                  score: {
-                    type: "number",
-                    example: 500,
-                    description: "The final score achieved in the quiz",
-                  },
-                },
-              },
-            },
-          },
+    // Global Security Schemes (for JWT)
+    components: {
+        securitySchemes: {
+        bearerAuth: {
+            type: "http",
+            scheme: "bearer",
+            bearerFormat: "JWT",
+            description:
+            "Enter the JWT obtained from the /login endpoint in the format: Bearer [token]",
         },
-        responses: { 201: { description: "Score submitted successfully" } },
-      },
-      get: {
-        summary: "8. Get Leaderboard (Public)",
-        description: "Retrieves the leaderboard for a specific quiz (Top 100 highest scores first).",
-        tags: ["Leaderboard"],
-        parameters: [
-          {
-            name: "quizId",
-            in: "path",
-            required: true,
-            schema: { type: "string", format: "uuid" },
-          },
-        ],
-        responses: { 200: { description: "Leaderboard list of user scores" } },
-      },
+        },
     },
-  },
-  
-  // Global Security Schemes (for JWT)
-  components: {
-    securitySchemes: {
-      bearerAuth: {
-        type: "http",
-        scheme: "bearer",
-        bearerFormat: "JWT",
-        description:
-          "Enter the JWT obtained from the /login endpoint in the format: Bearer [token]",
-      },
-    },
-  },
 };
 
 
@@ -276,9 +300,9 @@ export async function swaggerHandler(event: APIGatewayProxyEvent): Promise<APIGa
     const stage = event.requestContext?.stage ?? '';
     const normalizedStage = (stage === '$default' || stage === '') ? '' : `/${stage}`;
     const host = event.headers?.['X-Forwarded-Host'] || 
-                 event.requestContext?.domainName || 
-                 event.headers?.Host || 
-                 ''; 
+                    event.requestContext?.domainName || 
+                    event.headers?.Host || 
+                    ''; 
 
     const apiBaseUrl = host ? `https://${host}${normalizedStage}` : `https://fallback.api.com`;  
     
@@ -294,7 +318,7 @@ export async function swaggerHandler(event: APIGatewayProxyEvent): Promise<APIGa
         return {
             statusCode: 200,
             headers: { 'Content-Type': 'application/json' },
-            body: specJsonString, // Denna variabel är nu deklarerad!
+            body: specJsonString, 
         };
     }
 
