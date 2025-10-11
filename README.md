@@ -59,15 +59,15 @@ To deploy the API to the development stage (dev) on AWS:
 ```bash
 npm run deploy:dev
 ```
-💾 Data Modeling (DynamoDB)
+## 💾 Data Modeling (DynamoDB)
 
-The project utilizes a **Single-Table Design** to minimize data lookups and maximize performance.
+### The project utilizes a **Single-Table Design** to minimize data lookups and maximize performance.
 
-|         Attribute      |                   Role                     |             Example Value                                                                |
-|          :---          |                                            |                 :---                                                                     |
-| **PK** (Partition Key) | Primary entity identifier                  |             `USER#123`, `QUIZ#ABC`                                                       |
-| **SK** (Sort Key)      | Secondary entity identifier / relationship |             `PROFILE`, `QUESTION#1`                                                      |
-| **GSI1PK/SK**          | Global Secondary Index for querying        | Used to efficiently retrieve Leaderboard data (`QUIZ#[ID]` as PK, `SCORE#[Value]` as SK) |
+| Attribute | Role | Example Value |
+| :--- | :--- | :--- |
+| **PK** (Partition Key) | Primary entity identifier | `USER#123`, `QUIZ#ABC` |
+| **SK** (Sort Key) | Secondary entity identifier / relationship | `PROFILE`, `QUESTION#1` |
+| **GSI1PK/SK** | Global Secondary Index for querying | Used to efficiently retrieve Leaderboard data (`QUIZ#[ID]` as PK, `SCORE#[Value]` as SK) |
 
 
 ## 📝 API Endpoints
