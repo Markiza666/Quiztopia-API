@@ -3,12 +3,12 @@
     "version": "1.0.0",
     "description": "Quiztopia API built with Serverless Framework and TypeScript",
     "main": "dist/rootHandler.js",
-    "type":"module",
+    "type": "module",
     "scripts": {
-        "deploy": "node_modules\\.bin\\serverless deploy",
+        "deploy": "npx serverless deploy",
         "deploy:dev": "npm run deploy -- --stage dev",
-        "remove": "node_modules\\.bin\\serverless remove",
-        "start": "node_modules\\.bin\\serverless offline",
+        "remove": "npx serverless remove",
+        "start": "npx serverless offline",
         "test": "echo \"Error: no test specified\" && exit 1",
         "build": "tsc"
     },
@@ -32,9 +32,15 @@
     },
     "devDependencies": {
         "@types/aws-lambda": "^8.10.152",
+        "@types/cacheable-request": "^6.0.3",
+        "@types/http-cache-semantics": "^4.0.4",
         "@types/http-errors": "^2.0.5",
         "@types/jsonwebtoken": "^9.0.10",
+        "@types/keyv": "^3.1.4",
+        "@types/lodash": "^4.17.20",
+        "@types/responselike": "^1.0.3",
         "serverless": "^3.0.0",
+        "serverless-dotenv-plugin": "^6.0.0",
         "serverless-esbuild": "^1.55.1",
         "serverless-plugin-include-dependencies": "^6.1.1",
         "typescript": "^5.9.2"
