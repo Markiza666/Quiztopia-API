@@ -1,39 +1,37 @@
 service: quiztopia-api
-# frameworkVersion: "3"
-
 plugins:
   - serverless-dotenv-plugin
 
 provider:
-    name: aws
-    runtime: nodejs20.x
-    region: eu-north-1
-    stage: dev
-    memorySize: 128
-    timeout: 11
+    name: aws    # This is the provider, in this case AWS
+    runtime: nodejs20.x   # The runtime environment for the Lambda function
+    region: eu-north-1    # The AWS region where the service will be deployed
+    stage: dev    # The stage of the service, e.g., dev, prod
+    memorySize: 128   # The amount of memory allocated to the Lambda function
+    timeout: 11 #   The maximum time that the function can run before being terminated
     environment:
-        TABLE_NAME: ${self:service}-${sls:stage}-quiz-table
-        JWT_SECRET: ${ssm:/quiztopia/${sls:stage}/jwt-secret, 'my-super-secret-default-key'}
+        TABLE_NAME: ${self:service}-${sls:stage}-quiz-table    # The name of the DynamoDB table
+        JWT_SECRET: ${ssm:/quiztopia/${sls:stage}/jwt-secret, 'my-super-secret-default-key'}    # The JWT secret key stored in AWS Systems Manager Parameter Store
 
     iam:
-        role:
+        role: 
             statements:
                 - Effect: "Allow"
                   Action:
-                      - "dynamodb:GetItem"
-                      - "dynamodb:PutItem"
-                      - "dynamodb:UpdateItem"
-                      - "dynamodb:DeleteItem"
-                      - dynamodb:Query
+                      - "dynamodb:GetItem"    # Allow reading items from the DynamoDB table
+                      - "dynamodb:PutItem"    # Allow writing items to the DynamoDB table
+                      - "dynamodb:UpdateItem"    # Allow updating items in the DynamoDB table
+                      - "dynamodb:DeleteItem"    # Allow writing items to the DynamoDB table 
+                      - dynamodb:Query    # Allow querying items in the DynamoDB table
                   Resource:
-                      - Fn::Sub: "arn:aws:dynamodb:${AWS::Region}:${AWS::AccountId}:table/${self:custom.tableName}"
-                      - Fn::Sub: "arn:aws:dynamodb:${AWS::Region}:${AWS::AccountId}:table/${self:custom.tableName}/index/GSI1"
-                      - Fn::GetAtt: [QuiztopiaTable, Arn]
-                      - Fn::Join:
-                          - '/'
-                          -
-                              - Fn::GetAtt: [ QuiztopiaTable, Arn ]
-                              - '*'
+                      - Fn::Sub: "arn:aws:dynamodb:${AWS::Region}:${AWS::AccountId}:table/${self:custom.tableName}"    # The ARN of the DynamoDB table
+                      - Fn::Sub: "arn:aws:dynamodb:${AWS::Region}:${AWS::AccountId}:table/${self:custom.tableName}/index/GSI1"    # The ARN of the GSI1 index of the DynamoDB table
+                      - Fn::GetAtt: [QuiztopiaTable, Arn]    # The ARN of the DynamoDB table
+                      - Fn::Join:    # Join the table ARN with a wildcard to allow access to all indexes
+                          - '/'    # Separator
+                          -    # The table ARN
+                              - Fn::GetAtt: [ QuiztopiaTable, Arn ]    # The ARN of the DynamoDB table
+                              - '*'    # Wildcard to allow access to all indexes
 custom:
     tableName: ${self:service}-${self:provider.stage}-quiz-table 
     
