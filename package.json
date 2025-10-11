@@ -12,8 +12,16 @@
         "test": "echo \"Error: no test specified\" && exit 1",
         "build": "tsc"
     },
-    "keywords": [],
-    "author": "",
+    "keywords": [
+        "serverless",
+        "aws",
+        "lambda",
+        "dynamodb",
+        "typescript",
+        "api",
+        "quiz"
+    ],
+    "author": "Markiza666"
     "license": "ISC",
     "dependencies": {
         "@aws-sdk/client-dynamodb": "^3.896.0",
