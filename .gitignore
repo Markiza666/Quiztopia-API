@@ -1,2 +1,7 @@
-node_modules
+.serverless/
+.dist/
+build/
+node_modules/
+*.zip
+*.js.map
 .env

@@ -5,152 +5,148 @@ plugins:
   - serverless-dotenv-plugin
 
 provider:
-  name: aws
-  runtime: nodejs20.x
-  region: eu-north-1
-  stage: dev
-  memorySize: 128
-  timeout: 10
-  environment:
-    TABLE_NAME: ${self:custom.tableName}
-    JWT_SECRET: ${env:JWT_SECRET}
-  httpApi: 
-    authorizers:
-      auth: 
-        type: request
-        functionName: auth 
-        identitySource: $request.header.Authorization
-        resultTtlInSeconds: 0 
-        payloadVersion: '2.0'
-  iam:
-    role:
-      statements:
-        - Effect: "Allow"
-          Action:
-            - "dynamodb:GetItem"
-            - "dynamodb:PutItem"
-            - "dynamodb:UpdateItem"
-            - "dynamodb:DeleteItem"
-            - "dynamodb:Query"
-            - "dynamodb:Scan"
-          Resource:
-            - "arn:aws:dynamodb:${self:provider.region}:*:table/${self:custom.tableName}"
-            - "arn:aws:dynamodb:${self:provider.region}:*:table/${self:custom.tableName}/index/*"
+    name: aws
+    runtime: nodejs20.x
+    region: eu-north-1
+    stage: dev
+    memorySize: 128
+    timeout: 11
+    environment:
+        TABLE_NAME: ${self:service}-${sls:stage}-quiz-table
+        JWT_SECRET: ${ssm:/quiztopia/${sls:stage}/jwt-secret, 'my-super-secret-default-key'}
 
+    iam:
+        role:
+            statements:
+                - Effect: "Allow"
+                  Action:
+                      - "dynamodb:GetItem"
+                      - "dynamodb:PutItem"
+                      - "dynamodb:UpdateItem"
+                      - "dynamodb:DeleteItem"
+                      - dynamodb:Query
+                  Resource:
+                      - Fn::Sub: "arn:aws:dynamodb:${AWS::Region}:${AWS::AccountId}:table/${self:custom.tableName}"
+                      - Fn::Sub: "arn:aws:dynamodb:${AWS::Region}:${AWS::AccountId}:table/${self:custom.tableName}/index/GSI1"
+                      - Fn::GetAtt: [QuiztopiaTable, Arn]
+                      - Fn::Join:
+                          - '/'
+                          -
+                              - Fn::GetAtt: [ QuiztopiaTable, Arn ]
+                              - '*'
 custom:
-  tableName: quiztopia-table-${self:provider.stage}
-  esbuild:
-    bundle: true
-    minify: false
-    sourcemap: true
-    exclude:
-      - 'aws-sdk'
-
+    tableName: ${self:service}-${self:provider.stage}-quiz-table 
+    
 package:
-  individually: true
-  include: 
-    - 'static/**'
+    individually: true
+    include:
+      - node_modules/**
+      - dist/**
+    exclude:
+      - src/**
+      - node_modules/aws-sdk/**
 
 functions:
-  signup:
-    handler: src/auth/handler.signupHandler
-    events:
-      - httpApi:
-          path: /signup
-          method: post
-  login:
-    handler: src/auth/handler.loginHandler
-    events:
-      - httpApi:
-          path: /login
-          method: post
+    signup:
+      handler: dist/rootHandler.signupHandler
+      events:
+        - httpApi:
+            path: /signup
+            method: post
+    login:
+      handler: dist/rootHandler.loginHandler
+      events:
+        - httpApi:
+            path: /login
+            method: post
 
-  createQuiz:
-    handler: src/quizzes/handler.createQuizHandler
-    events:
-      - httpApi:
-          path: /quizzes
-          method: post
-  getQuizzes:
-    handler: src/quizzes/handler.getQuizzesHandler
-    events:
-      - httpApi:
-          path: /quizzes
-          method: get
-  getQuizQuestions:
-    handler: src/quizzes/handler.getQuizQuestionsHandler
-    events:
-      - httpApi:
-          path: /quizzes/{quizId}/questions
-          method: get
-  createQuizQuestion:
-    handler: src/quizzes/handler.createQuizQuestionHandler
-    events:
-      - httpApi:
-          path: /quizzes/{quizId}/questions
-          method: post
-  deleteQuiz:
-    handler: src/quizzes/handler.deleteQuizHandler
-    events:
-      - httpApi:
-          path: /quizzes/{quizId}
-          method: DELETE
-          authorizer: 
-            name: auth
-  auth: 
-    handler: src/auth/authorizer.handler
+    createQuiz:
+        handler: dist/rootHandler.createQuizHandler
+        events:
+            - httpApi:
+                path: /quizzes
+                method: post
+    getQuizzes:
+        handler: dist/rootHandler.getQuizzesHandler
+        events:
+            - httpApi:
+                path: /quizzes
+                method: get
+    getQuizById: 
+        handler: dist/rootHandler.getQuizHandler 
+        events:
+            - httpApi:
+                path: /quizzes/{quizId}
+                method: get
+    getQuizQuestions:
+        handler: dist/rootHandler.getQuizQuestionsHandler
+        events:
+            - httpApi:
+                path: /quizzes/{quizId}/questions
+                method: get
+    createQuizQuestion:
+        handler: dist/rootHandler.createQuizQuestionHandler
+        events:
+            - httpApi:
+                path: /quizzes/{quizId}/questions 
+                method: post
+    deleteQuiz:
+        handler: dist/rootHandler.deleteQuizHandler
+        events:
+            - httpApi:
+                path: /quizzes/{quizId}
+                method: delete
 
-  submitScore:
-    handler: src/quizzes/handler.registerScoreHandler 
-    events:
-      - httpApi:
-          path: /quizzes/{quizId}/score
-          method: post
-  getLeaderboard:
-    handler: src/quizzes/handler.getLeaderboardHandler
-    events:
-      - httpApi:
-          path: /quizzes/{quizId}/leaderboard
-          method: get
+    registerQuizScoreHandler:
+        handler: dist/rootHandler.registerQuizScoreHandler
+        events:
+            - httpApi:
+                path: /leaderboard/{quizId}
+                method: post
+    getLeaderboard:
+        handler: dist/rootHandler.getLeaderboardHandler
+        events:
+            - httpApi:
+                path: /leaderboard/{quizId}
+                method: get
 
-  swagger:
-    handler: src/swagger/handler.swaggerHandler
-    events:
-      - httpApi:
-          path: /swagger
-          method: get
-      - httpApi: 
-          path: /swagger.json
-          method: get
+    swaggerHandler:
+        handler: dist/rootHandler.swaggerHandler
+        events:
+            - httpApi:
+                path: /swagger
+                method: GET
+            - httpApi:
+                path: /spec.json
+                method: GET
 
 resources:
-  Resources:
-    QuiztopiaTable:
-      Type: AWS::DynamoDB::Table
-      Properties:
-        TableName: ${self:custom.tableName}
-        AttributeDefinitions:
-          - AttributeName: PK
-            AttributeType: S
-          - AttributeName: SK
-            AttributeType: S
-          - AttributeName: GSI1PK
-            AttributeType: S
-          - AttributeName: GSI1SK
-            AttributeType: S
-        KeySchema:
-          - AttributeName: PK
-            KeyType: HASH
-          - AttributeName: SK
-            KeyType: RANGE
-        GlobalSecondaryIndexes:
-          - IndexName: GSI1
-            KeySchema:
-              - AttributeName: GSI1PK
-                KeyType: HASH
-              - AttributeName: GSI1SK
-                KeyType: RANGE
-            Projection:
-              ProjectionType: ALL
-        BillingMode: PAY_PER_REQUEST
-        
+    Resources:
+        QuiztopiaTable:
+            Type: AWS::DynamoDB::Table
+            Properties:
+                TableName: ${self:custom.tableName}
+                AttributeDefinitions:
+                    - AttributeName: PK
+                      AttributeType: S
+                    - AttributeName: SK
+                      AttributeType: S
+                    - AttributeName: GSI1PK
+                      AttributeType: S
+                    - AttributeName: GSI1SK
+                      AttributeType: S
+                KeySchema:
+                    - AttributeName: PK
+                      KeyType: HASH
+                    - AttributeName: SK
+                      KeyType: RANGE
+                GlobalSecondaryIndexes:
+                    - IndexName: GSI1
+                      KeySchema:
+                          - AttributeName: GSI1PK
+                            KeyType: HASH
+                          - AttributeName: GSI1SK
+                            KeyType: RANGE
+                      Projection:
+                          ProjectionType: ALL
+                BillingMode: PAY_PER_REQUEST

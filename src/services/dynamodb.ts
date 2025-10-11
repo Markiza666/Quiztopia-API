@@ -1,7 +1,27 @@
 import { DynamoDBClient } from "@aws-sdk/client-dynamodb";
-import { DynamoDBDocumentClient } from "@aws-sdk/lib-dynamodb";     // Convert to DocumentClient
+import { 
+    DynamoDBDocumentClient, 
+    GetCommand, 
+    PutCommand, 
+    QueryCommand, 
+    UpdateCommand,
+    DeleteCommand
+} from '@aws-sdk/lib-dynamodb';
+
+const tableName = process.env.TABLE_NAME; 
+
+if (!tableName) {
+    throw new Error("FATAL ERROR: TABLE_NAME environment variable is not set or is empty!"); 
+}
+export const TABLE_NAME = tableName as string; 
 
 const client = new DynamoDBClient({});
 export const docClient = DynamoDBDocumentClient.from(client);
 
-export const TABLE_NAME = process.env.TABLE_NAME as string;     // Table name from environment variable
+export { 
+    GetCommand, 
+    PutCommand, 
+    QueryCommand, 
+    UpdateCommand,
+    DeleteCommand
+};
