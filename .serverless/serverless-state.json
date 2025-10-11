@@ -751,6 +751,78 @@
               }
             }
           },
+          "AuthLambdaAuthorizerPermissionHttpApi": {
+            "Type": "AWS::Lambda::Permission",
+            "Properties": {
+              "FunctionName": {
+                "Fn::GetAtt": [
+                  "AuthLambdaFunction",
+                  "Arn"
+                ]
+              },
+              "Action": "lambda:InvokeFunction",
+              "Principal": "apigateway.amazonaws.com",
+              "SourceArn": {
+                "Fn::Join": [
+                  "",
+                  [
+                    "arn:",
+                    {
+                      "Ref": "AWS::Partition"
+                    },
+                    ":execute-api:",
+                    {
+                      "Ref": "AWS::Region"
+                    },
+                    ":",
+                    {
+                      "Ref": "AWS::AccountId"
+                    },
+                    ":",
+                    {
+                      "Ref": "HttpApi"
+                    },
+                    "/*"
+                  ]
+                ]
+              }
+            }
+          },
+          "HttpApiAuthorizerAuth": {
+            "Type": "AWS::ApiGatewayV2::Authorizer",
+            "Properties": {
+              "ApiId": {
+                "Ref": "HttpApi"
+              },
+              "Name": "auth",
+              "IdentitySource": [
+                "$request.header.Authorization"
+              ],
+              "AuthorizerType": "REQUEST",
+              "AuthorizerResultTtlInSeconds": 0,
+              "AuthorizerPayloadFormatVersion": "2.0",
+              "AuthorizerUri": {
+                "Fn::Join": [
+                  "",
+                  [
+                    "arn:",
+                    {
+                      "Ref": "AWS::Partition"
+                    },
+                    ":apigateway:",
+                    {
+                      "Ref": "AWS::Region"
+                    },
+                    ":lambda:path/2015-03-31/functions/",
+                    {
+                      "$ref": "$[\"service\"][\"provider\"][\"compiledCloudFormationTemplate\"][\"Resources\"][\"AuthLambdaAuthorizerPermissionHttpApi\"][\"Properties\"][\"FunctionName\"]"
+                    },
+                    "/invocations"
+                  ]
+                ]
+              }
+            }
+          },
           "SignupLambdaPermissionHttpApi": {
             "Type": "AWS::Lambda::Permission",
             "Properties": {
@@ -1323,6 +1395,10 @@
                     }
                   ]
                 ]
+              },
+              "AuthorizationType": "CUSTOM",
+              "AuthorizerId": {
+                "Ref": "HttpApiAuthorizerAuth"
               }
             },
             "DependsOn": "HttpApiIntegrationDeleteQuiz"
@@ -1378,13 +1454,13 @@
               "TimeoutInMillis": 30000
             }
           },
-          "HttpApiRoutePostLeaderboardQuizidVar": {
+          "HttpApiRoutePostQuizzesQuizidVarScore": {
             "Type": "AWS::ApiGatewayV2::Route",
             "Properties": {
               "ApiId": {
                 "Ref": "HttpApi"
               },
-              "RouteKey": "POST /leaderboard/{quizId}",
+              "RouteKey": "POST /quizzes/{quizId}/score",
               "Target": {
                 "Fn::Join": [
                   "/",
@@ -1450,13 +1526,13 @@
               "TimeoutInMillis": 30000
             }
           },
-          "HttpApiRouteGetLeaderboardQuizidVar": {
+          "HttpApiRouteGetQuizzesQuizidVarLeaderboard": {
             "Type": "AWS::ApiGatewayV2::Route",
             "Properties": {
               "ApiId": {
                 "Ref": "HttpApi"
               },
-              "RouteKey": "GET /leaderboard/{quizId}",
+              "RouteKey": "GET /quizzes/{quizId}/leaderboard",
               "Target": {
                 "Fn::Join": [
                   "/",
@@ -1849,6 +1925,9 @@
     "custom": {
       "tableName": "quiztopia-api-dev-quiz-table"
     },
+    "plugins": [
+      "serverless-dotenv-plugin"
+    ],
     "pluginsData": {},
     "functions": {
       "signup": {
@@ -1864,6 +1943,9 @@
           }
         ],
         "name": "quiztopia-api-dev-signup",
+        "environment": {
+          "NODE_OPTIONS": "--enable-source-maps"
+        },
         "package": {
           "artifact": "D:\\JSutvYH\\code\\quiztopia-api\\.serverless\\signup.zip"
         },
@@ -1886,6 +1968,9 @@
           }
         ],
         "name": "quiztopia-api-dev-login",
+        "environment": {
+          "NODE_OPTIONS": "--enable-source-maps"
+        },
         "package": {
           "artifact": "D:\\JSutvYH\\code\\quiztopia-api\\.serverless\\login.zip"
         },
@@ -1908,6 +1993,9 @@
           }
         ],
         "name": "quiztopia-api-dev-createQuiz",
+        "environment": {
+          "NODE_OPTIONS": "--enable-source-maps"
+        },
         "package": {
           "artifact": "D:\\JSutvYH\\code\\quiztopia-api\\.serverless\\createQuiz.zip"
         },
@@ -1930,6 +2018,9 @@
           }
         ],
         "name": "quiztopia-api-dev-getQuizzes",
+        "environment": {
+          "NODE_OPTIONS": "--enable-source-maps"
+        },
         "package": {
           "artifact": "D:\\JSutvYH\\code\\quiztopia-api\\.serverless\\getQuizzes.zip"
         },
@@ -1974,6 +2065,9 @@
           }
         ],
         "name": "quiztopia-api-dev-getQuizQuestions",
+        "environment": {
+          "NODE_OPTIONS": "--enable-source-maps"
+        },
         "package": {
           "artifact": "D:\\JSutvYH\\code\\quiztopia-api\\.serverless\\getQuizQuestions.zip"
         },
@@ -1996,6 +2090,9 @@
           }
         ],
         "name": "quiztopia-api-dev-createQuizQuestion",
+        "environment": {
+          "NODE_OPTIONS": "--enable-source-maps"
+        },
         "package": {
           "artifact": "D:\\JSutvYH\\code\\quiztopia-api\\.serverless\\createQuizQuestion.zip"
         },
@@ -2011,13 +2108,32 @@
           {
             "httpApi": {
               "path": "/quizzes/{quizId}",
-              "method": "delete"
+              "method": "DELETE",
+              "authorizer": {
+                "name": "auth"
+              }
             },
             "resolvedMethod": "DELETE",
             "resolvedPath": "/quizzes/{quizId}"
           }
         ],
         "name": "quiztopia-api-dev-deleteQuiz",
+        "environment": {
+          "NODE_OPTIONS": "--enable-source-maps"
+        },
+        "package": {
+          "artifact": "D:\\code\\kopiQuiz\\Quiztopia-API\\.serverless\\build\\quiztopia-api-deleteQuiz.zip"
+        },
+        "memory": 128,
+        "timeout": 10,
+        "runtime": "nodejs20.x",
+        "vpc": {},
+        "versionLogicalId": "DeleteQuizLambdaVersionlWq235e4NsKxugsgGaYSwKSzERqRcBCsNEbuKy4KlJI"
+      },
+      "auth": {
+        "handler": "src/auth/authorizer.handler",
+        "events": [],
+        "name": "quiztopia-api-dev-auth",
         "package": {
           "artifact": "D:\\JSutvYH\\code\\quiztopia-api\\.serverless\\deleteQuiz.zip"
         },
@@ -2032,11 +2148,11 @@
         "events": [
           {
             "httpApi": {
-              "path": "/leaderboard/{quizId}",
+              "path": "/quizzes/{quizId}/score",
               "method": "post"
             },
             "resolvedMethod": "POST",
-            "resolvedPath": "/leaderboard/{quizId}"
+            "resolvedPath": "/quizzes/{quizId}/score"
           }
         ],
         "name": "quiztopia-api-dev-registerQuizScoreHandler",
@@ -2054,14 +2170,17 @@
         "events": [
           {
             "httpApi": {
-              "path": "/leaderboard/{quizId}",
+              "path": "/quizzes/{quizId}/leaderboard",
               "method": "get"
             },
             "resolvedMethod": "GET",
-            "resolvedPath": "/leaderboard/{quizId}"
+            "resolvedPath": "/quizzes/{quizId}/leaderboard"
           }
         ],
         "name": "quiztopia-api-dev-getLeaderboard",
+        "environment": {
+          "NODE_OPTIONS": "--enable-source-maps"
+        },
         "package": {
           "artifact": "D:\\JSutvYH\\code\\quiztopia-api\\.serverless\\getLeaderboard.zip"
         },
@@ -2161,10 +2280,13 @@
       "Outputs": {}
     },
     "configValidationMode": "warn",
-    "serviceFilename": "serverless.yml",
+    "serviceFilename": "serverless",
     "initialServerlessConfig": {
       "service": "quiztopia-api",
-      "frameworkVersion": "3",
+      "frameworkVersion": "4",
+      "plugins": {
+        "$ref": "$[\"service\"][\"plugins\"]"
+      },
       "provider": {
         "$ref": "$[\"service\"][\"provider\"]"
       },
@@ -2191,8 +2313,9 @@
         "$ref": "$[\"service\"][\"resources\"]"
       }
     },
-    "layers": {},
-    "isDashboardMonitoringPreconfigured": false
+    "appId": null,
+    "orgId": null,
+    "layers": {}
   },
   "package": {
     "individually": true,

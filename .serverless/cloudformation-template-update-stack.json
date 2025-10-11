@@ -724,6 +724,81 @@
         }
       }
     },
+    "AuthLambdaAuthorizerPermissionHttpApi": {
+      "Type": "AWS::Lambda::Permission",
+      "Properties": {
+        "FunctionName": {
+          "Fn::GetAtt": [
+            "AuthLambdaFunction",
+            "Arn"
+          ]
+        },
+        "Action": "lambda:InvokeFunction",
+        "Principal": "apigateway.amazonaws.com",
+        "SourceArn": {
+          "Fn::Join": [
+            "",
+            [
+              "arn:",
+              {
+                "Ref": "AWS::Partition"
+              },
+              ":execute-api:",
+              {
+                "Ref": "AWS::Region"
+              },
+              ":",
+              {
+                "Ref": "AWS::AccountId"
+              },
+              ":",
+              {
+                "Ref": "HttpApi"
+              },
+              "/*"
+            ]
+          ]
+        }
+      }
+    },
+    "HttpApiAuthorizerAuth": {
+      "Type": "AWS::ApiGatewayV2::Authorizer",
+      "Properties": {
+        "ApiId": {
+          "Ref": "HttpApi"
+        },
+        "Name": "auth",
+        "IdentitySource": [
+          "$request.header.Authorization"
+        ],
+        "AuthorizerType": "REQUEST",
+        "AuthorizerResultTtlInSeconds": 0,
+        "AuthorizerPayloadFormatVersion": "2.0",
+        "AuthorizerUri": {
+          "Fn::Join": [
+            "",
+            [
+              "arn:",
+              {
+                "Ref": "AWS::Partition"
+              },
+              ":apigateway:",
+              {
+                "Ref": "AWS::Region"
+              },
+              ":lambda:path/2015-03-31/functions/",
+              {
+                "Fn::GetAtt": [
+                  "AuthLambdaFunction",
+                  "Arn"
+                ]
+              },
+              "/invocations"
+            ]
+          ]
+        }
+      }
+    },
     "SignupLambdaPermissionHttpApi": {
       "Type": "AWS::Lambda::Permission",
       "Properties": {
@@ -1320,6 +1395,10 @@
               }
             ]
           ]
+        },
+        "AuthorizationType": "CUSTOM",
+        "AuthorizerId": {
+          "Ref": "HttpApiAuthorizerAuth"
         }
       },
       "DependsOn": "HttpApiIntegrationDeleteQuiz"
@@ -1378,13 +1457,13 @@
         "TimeoutInMillis": 30000
       }
     },
-    "HttpApiRoutePostLeaderboardQuizidVar": {
+    "HttpApiRoutePostQuizzesQuizidVarScore": {
       "Type": "AWS::ApiGatewayV2::Route",
       "Properties": {
         "ApiId": {
           "Ref": "HttpApi"
         },
-        "RouteKey": "POST /leaderboard/{quizId}",
+        "RouteKey": "POST /quizzes/{quizId}/score",
         "Target": {
           "Fn::Join": [
             "/",
@@ -1453,13 +1532,13 @@
         "TimeoutInMillis": 30000
       }
     },
-    "HttpApiRouteGetLeaderboardQuizidVar": {
+    "HttpApiRouteGetQuizzesQuizidVarLeaderboard": {
       "Type": "AWS::ApiGatewayV2::Route",
       "Properties": {
         "ApiId": {
           "Ref": "HttpApi"
         },
-        "RouteKey": "GET /leaderboard/{quizId}",
+        "RouteKey": "GET /quizzes/{quizId}/leaderboard",
         "Target": {
           "Fn::Join": [
             "/",

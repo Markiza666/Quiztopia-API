@@ -1,5 +1,8 @@
 service: quiztopia-api
-frameworkVersion: "3"
+frameworkVersion: "4"
+
+plugins:
+  - serverless-dotenv-plugin
 
 provider:
     name: aws
