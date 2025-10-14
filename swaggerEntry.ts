@@ -10,7 +10,7 @@ const openApiSpecObject = {
     info: {
         title: "Quiztopia API - Serverless Project",
         version: "1.0.0",
-        description: "The API for a geo-quiz application built with Serverless, TypeScript, and DynamoDB (Single Table Design). Includes all mandatory (VG) requirements like JWT auth and Leaderboard.",
+        description: "The API for a geo-quiz application built with Serverless, TypeScript, and DynamoDB (Single Table Design). Includes all mandatory requirements like JWT auth and Leaderboard.",
     },
     
     // Dynamic SERVER URL (will be replaced in handler)

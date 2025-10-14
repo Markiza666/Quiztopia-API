@@ -21,7 +21,7 @@
         "api",
         "quiz"
     ],
-    "author": "Markiza666"
+    "author": "Markiza666",
     "license": "ISC",
     "dependencies": {
         "@aws-sdk/client-dynamodb": "^3.896.0",

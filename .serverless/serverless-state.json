@@ -287,7 +287,7 @@
                 "S3Bucket": {
                   "Ref": "ServerlessDeploymentBucket"
                 },
-                "S3Key": "serverless/quiztopia-api/dev/1760136285493-2025-10-10T22:44:45.493Z/signup.zip"
+                "S3Key": "serverless/quiztopia-api/dev/1760452242323-2025-10-14T14:30:42.323Z/signup.zip"
               },
               "Handler": "dist/rootHandler.signupHandler",
               "Runtime": "nodejs20.x",
@@ -318,7 +318,7 @@
                 "S3Bucket": {
                   "Ref": "ServerlessDeploymentBucket"
                 },
-                "S3Key": "serverless/quiztopia-api/dev/1760136285493-2025-10-10T22:44:45.493Z/login.zip"
+                "S3Key": "serverless/quiztopia-api/dev/1760452242323-2025-10-14T14:30:42.323Z/login.zip"
               },
               "Handler": "dist/rootHandler.loginHandler",
               "Runtime": "nodejs20.x",
@@ -349,7 +349,7 @@
                 "S3Bucket": {
                   "Ref": "ServerlessDeploymentBucket"
                 },
-                "S3Key": "serverless/quiztopia-api/dev/1760136285493-2025-10-10T22:44:45.493Z/createQuiz.zip"
+                "S3Key": "serverless/quiztopia-api/dev/1760452242323-2025-10-14T14:30:42.323Z/createQuiz.zip"
               },
               "Handler": "dist/rootHandler.createQuizHandler",
               "Runtime": "nodejs20.x",
@@ -380,7 +380,7 @@
                 "S3Bucket": {
                   "Ref": "ServerlessDeploymentBucket"
                 },
-                "S3Key": "serverless/quiztopia-api/dev/1760136285493-2025-10-10T22:44:45.493Z/getQuizzes.zip"
+                "S3Key": "serverless/quiztopia-api/dev/1760452242323-2025-10-14T14:30:42.323Z/getQuizzes.zip"
               },
               "Handler": "dist/rootHandler.getQuizzesHandler",
               "Runtime": "nodejs20.x",
@@ -411,7 +411,7 @@
                 "S3Bucket": {
                   "Ref": "ServerlessDeploymentBucket"
                 },
-                "S3Key": "serverless/quiztopia-api/dev/1760136285493-2025-10-10T22:44:45.493Z/getQuizById.zip"
+                "S3Key": "serverless/quiztopia-api/dev/1760452242323-2025-10-14T14:30:42.323Z/getQuizById.zip"
               },
               "Handler": "dist/rootHandler.getQuizHandler",
               "Runtime": "nodejs20.x",
@@ -442,7 +442,7 @@
                 "S3Bucket": {
                   "Ref": "ServerlessDeploymentBucket"
                 },
-                "S3Key": "serverless/quiztopia-api/dev/1760136285493-2025-10-10T22:44:45.493Z/getQuizQuestions.zip"
+                "S3Key": "serverless/quiztopia-api/dev/1760452242323-2025-10-14T14:30:42.323Z/getQuizQuestions.zip"
               },
               "Handler": "dist/rootHandler.getQuizQuestionsHandler",
               "Runtime": "nodejs20.x",
@@ -473,7 +473,7 @@
                 "S3Bucket": {
                   "Ref": "ServerlessDeploymentBucket"
                 },
-                "S3Key": "serverless/quiztopia-api/dev/1760136285493-2025-10-10T22:44:45.493Z/createQuizQuestion.zip"
+                "S3Key": "serverless/quiztopia-api/dev/1760452242323-2025-10-14T14:30:42.323Z/createQuizQuestion.zip"
               },
               "Handler": "dist/rootHandler.createQuizQuestionHandler",
               "Runtime": "nodejs20.x",
@@ -504,7 +504,7 @@
                 "S3Bucket": {
                   "Ref": "ServerlessDeploymentBucket"
                 },
-                "S3Key": "serverless/quiztopia-api/dev/1760136285493-2025-10-10T22:44:45.493Z/deleteQuiz.zip"
+                "S3Key": "serverless/quiztopia-api/dev/1760452242323-2025-10-14T14:30:42.323Z/deleteQuiz.zip"
               },
               "Handler": "dist/rootHandler.deleteQuizHandler",
               "Runtime": "nodejs20.x",
@@ -535,7 +535,7 @@
                 "S3Bucket": {
                   "Ref": "ServerlessDeploymentBucket"
                 },
-                "S3Key": "serverless/quiztopia-api/dev/1760136285493-2025-10-10T22:44:45.493Z/registerQuizScoreHandler.zip"
+                "S3Key": "serverless/quiztopia-api/dev/1760452242323-2025-10-14T14:30:42.323Z/registerQuizScoreHandler.zip"
               },
               "Handler": "dist/rootHandler.registerQuizScoreHandler",
               "Runtime": "nodejs20.x",
@@ -566,7 +566,7 @@
                 "S3Bucket": {
                   "Ref": "ServerlessDeploymentBucket"
                 },
-                "S3Key": "serverless/quiztopia-api/dev/1760136285493-2025-10-10T22:44:45.493Z/getLeaderboard.zip"
+                "S3Key": "serverless/quiztopia-api/dev/1760452242323-2025-10-14T14:30:42.323Z/getLeaderboard.zip"
               },
               "Handler": "dist/rootHandler.getLeaderboardHandler",
               "Runtime": "nodejs20.x",
@@ -597,7 +597,7 @@
                 "S3Bucket": {
                   "Ref": "ServerlessDeploymentBucket"
                 },
-                "S3Key": "serverless/quiztopia-api/dev/1760136285493-2025-10-10T22:44:45.493Z/swaggerHandler.zip"
+                "S3Key": "serverless/quiztopia-api/dev/1760452242323-2025-10-14T14:30:42.323Z/swaggerHandler.zip"
               },
               "Handler": "dist/rootHandler.swaggerHandler",
               "Runtime": "nodejs20.x",
@@ -621,114 +621,114 @@
               "SwaggerHandlerLogGroup"
             ]
           },
-          "CreateQuizLambdaVersion9EnIba6OWa4K9BGR27yrQRhovsVHgyaCdqvcUqe4cE": {
+          "CreateQuizLambdaVersion5Kqe0KzmU8yrwo5nWFBy3qLtUm6vqoqwcJgF6a1NMc": {
             "Type": "AWS::Lambda::Version",
             "DeletionPolicy": "Retain",
             "Properties": {
               "FunctionName": {
                 "Ref": "CreateQuizLambdaFunction"
               },
-              "CodeSha256": "MsiJeSK2bP+NFt6sCGFmYttDlh91BttJoML8kWt0MrA="
+              "CodeSha256": "KL4pgDhEwSNoVEU+0yo+72RtkjJkAPbDaK5N5AL7ixM="
             }
           },
-          "SignupLambdaVersionK1XpOiO2OReQE0Sx5Unyy78cSKtHqxYhg421lINk0": {
-            "Type": "AWS::Lambda::Version",
-            "DeletionPolicy": "Retain",
-            "Properties": {
-              "FunctionName": {
-                "Ref": "SignupLambdaFunction"
-              },
-              "CodeSha256": "MsiJeSK2bP+NFt6sCGFmYttDlh91BttJoML8kWt0MrA="
-            }
-          },
-          "GetQuizzesLambdaVersionqk6gUlsUdDra4ly5hISpYI0SorxqwmKNNYyg2ZgolMU": {
+          "GetQuizzesLambdaVersionZxaBYTyyNZ3XX2kAMwA0lPC8gpbntld5MPUWa1KuI": {
             "Type": "AWS::Lambda::Version",
             "DeletionPolicy": "Retain",
             "Properties": {
               "FunctionName": {
                 "Ref": "GetQuizzesLambdaFunction"
               },
-              "CodeSha256": "MsiJeSK2bP+NFt6sCGFmYttDlh91BttJoML8kWt0MrA="
+              "CodeSha256": "KL4pgDhEwSNoVEU+0yo+72RtkjJkAPbDaK5N5AL7ixM="
             }
           },
-          "LoginLambdaVersiondjKKTKzaraucm2qFY0YC3XnYPkXYBKAX10Bl3QoPrmk": {
+          "LoginLambdaVersionPhebGB0UVs1MIpu2eIayRUGqz7nQFPpMu5zXWZIx4": {
             "Type": "AWS::Lambda::Version",
             "DeletionPolicy": "Retain",
             "Properties": {
               "FunctionName": {
                 "Ref": "LoginLambdaFunction"
               },
-              "CodeSha256": "MsiJeSK2bP+NFt6sCGFmYttDlh91BttJoML8kWt0MrA="
+              "CodeSha256": "KL4pgDhEwSNoVEU+0yo+72RtkjJkAPbDaK5N5AL7ixM="
             }
           },
-          "GetQuizQuestionsLambdaVersionKPMSLQiX4luP6g75YvE2E4cjWR8L7UbebmhvpiB7akU": {
+          "SignupLambdaVersionXVuFSK0Mgz7qPfKzldU1XsVAyiEbhDMoJS4d8LmnJnQ": {
             "Type": "AWS::Lambda::Version",
             "DeletionPolicy": "Retain",
             "Properties": {
               "FunctionName": {
-                "Ref": "GetQuizQuestionsLambdaFunction"
+                "Ref": "SignupLambdaFunction"
               },
-              "CodeSha256": "MsiJeSK2bP+NFt6sCGFmYttDlh91BttJoML8kWt0MrA="
+              "CodeSha256": "KL4pgDhEwSNoVEU+0yo+72RtkjJkAPbDaK5N5AL7ixM="
             }
           },
-          "GetQuizByIdLambdaVersionTInNFQTUgECdZmqKEwyTP2zWkNFYP4xqHMsSflGNP0w": {
-            "Type": "AWS::Lambda::Version",
-            "DeletionPolicy": "Retain",
-            "Properties": {
-              "FunctionName": {
-                "Ref": "GetQuizByIdLambdaFunction"
-              },
-              "CodeSha256": "MsiJeSK2bP+NFt6sCGFmYttDlh91BttJoML8kWt0MrA="
-            }
-          },
-          "DeleteQuizLambdaVersionHbkIF3sUpalGUuYR31tX9tZgy0lCM8hSOnYBcUWz4I": {
+          "DeleteQuizLambdaVersionZBwDDXwRgOHOCVGSMckpPgozHUJKIBatLeew1ZKnk": {
             "Type": "AWS::Lambda::Version",
             "DeletionPolicy": "Retain",
             "Properties": {
               "FunctionName": {
                 "Ref": "DeleteQuizLambdaFunction"
               },
-              "CodeSha256": "MsiJeSK2bP+NFt6sCGFmYttDlh91BttJoML8kWt0MrA="
+              "CodeSha256": "KL4pgDhEwSNoVEU+0yo+72RtkjJkAPbDaK5N5AL7ixM="
             }
           },
-          "CreateQuizQuestionLambdaVersionPw6lC5nFIOF9RoLrfCr9WwfPxAVokdqnSzGa1plGAKI": {
+          "CreateQuizQuestionLambdaVersionftDmYC8ybJBbnklcfhoAlFCCogC3pkxVLX8pA8EZLk": {
             "Type": "AWS::Lambda::Version",
             "DeletionPolicy": "Retain",
             "Properties": {
               "FunctionName": {
                 "Ref": "CreateQuizQuestionLambdaFunction"
               },
-              "CodeSha256": "MsiJeSK2bP+NFt6sCGFmYttDlh91BttJoML8kWt0MrA="
+              "CodeSha256": "KL4pgDhEwSNoVEU+0yo+72RtkjJkAPbDaK5N5AL7ixM="
             }
           },
-          "SwaggerHandlerLambdaVersionPp4yNWgm8NVmq0m2iNIYwLBJcxzqF4y5fVtqO9slOKc": {
+          "GetQuizQuestionsLambdaVersionqKFm34uFUHIxCCUPPvs0zY0oHAAI4oIbudBLryr1Hp0": {
             "Type": "AWS::Lambda::Version",
             "DeletionPolicy": "Retain",
             "Properties": {
               "FunctionName": {
-                "Ref": "SwaggerHandlerLambdaFunction"
+                "Ref": "GetQuizQuestionsLambdaFunction"
               },
-              "CodeSha256": "MsiJeSK2bP+NFt6sCGFmYttDlh91BttJoML8kWt0MrA="
+              "CodeSha256": "KL4pgDhEwSNoVEU+0yo+72RtkjJkAPbDaK5N5AL7ixM="
             }
           },
-          "GetLeaderboardLambdaVersionovRcXGsahgq0X0fR283K9GIzyOLrdaPHHk6qK73o": {
+          "GetQuizByIdLambdaVersion59NcZoWG6uYkeiy5bLuWgoI8D9xijhLhEweKhUN2U": {
+            "Type": "AWS::Lambda::Version",
+            "DeletionPolicy": "Retain",
+            "Properties": {
+              "FunctionName": {
+                "Ref": "GetQuizByIdLambdaFunction"
+              },
+              "CodeSha256": "KL4pgDhEwSNoVEU+0yo+72RtkjJkAPbDaK5N5AL7ixM="
+            }
+          },
+          "GetLeaderboardLambdaVersionQXsTa1C3WY7yeXLTyo9nRfjtHspz5AnkVkDsMwZKzk": {
             "Type": "AWS::Lambda::Version",
             "DeletionPolicy": "Retain",
             "Properties": {
               "FunctionName": {
                 "Ref": "GetLeaderboardLambdaFunction"
               },
-              "CodeSha256": "MsiJeSK2bP+NFt6sCGFmYttDlh91BttJoML8kWt0MrA="
+              "CodeSha256": "KL4pgDhEwSNoVEU+0yo+72RtkjJkAPbDaK5N5AL7ixM="
             }
           },
-          "RegisterQuizScoreHandlerLambdaVersionMozUbhPecytzazWSFk3Zdse9WHJIlgndebTRCbNRr8": {
+          "RegisterQuizScoreHandlerLambdaVersionPRaianc3waT7GUemfy1CDdchRmOjAQbeSZJfIBqWg": {
             "Type": "AWS::Lambda::Version",
             "DeletionPolicy": "Retain",
             "Properties": {
               "FunctionName": {
                 "Ref": "RegisterQuizScoreHandlerLambdaFunction"
               },
-              "CodeSha256": "MsiJeSK2bP+NFt6sCGFmYttDlh91BttJoML8kWt0MrA="
+              "CodeSha256": "KL4pgDhEwSNoVEU+0yo+72RtkjJkAPbDaK5N5AL7ixM="
+            }
+          },
+          "SwaggerHandlerLambdaVersion43Y4eT1JG5NQZgCIkqmbd937nWIdfZNLKa6IvEyqDQc": {
+            "Type": "AWS::Lambda::Version",
+            "DeletionPolicy": "Retain",
+            "Properties": {
+              "FunctionName": {
+                "Ref": "SwaggerHandlerLambdaFunction"
+              },
+              "CodeSha256": "KL4pgDhEwSNoVEU+0yo+72RtkjJkAPbDaK5N5AL7ixM="
             }
           },
           "HttpApi": {
@@ -748,78 +748,6 @@
               "AutoDeploy": true,
               "DefaultRouteSettings": {
                 "DetailedMetricsEnabled": false
-              }
-            }
-          },
-          "AuthLambdaAuthorizerPermissionHttpApi": {
-            "Type": "AWS::Lambda::Permission",
-            "Properties": {
-              "FunctionName": {
-                "Fn::GetAtt": [
-                  "AuthLambdaFunction",
-                  "Arn"
-                ]
-              },
-              "Action": "lambda:InvokeFunction",
-              "Principal": "apigateway.amazonaws.com",
-              "SourceArn": {
-                "Fn::Join": [
-                  "",
-                  [
-                    "arn:",
-                    {
-                      "Ref": "AWS::Partition"
-                    },
-                    ":execute-api:",
-                    {
-                      "Ref": "AWS::Region"
-                    },
-                    ":",
-                    {
-                      "Ref": "AWS::AccountId"
-                    },
-                    ":",
-                    {
-                      "Ref": "HttpApi"
-                    },
-                    "/*"
-                  ]
-                ]
-              }
-            }
-          },
-          "HttpApiAuthorizerAuth": {
-            "Type": "AWS::ApiGatewayV2::Authorizer",
-            "Properties": {
-              "ApiId": {
-                "Ref": "HttpApi"
-              },
-              "Name": "auth",
-              "IdentitySource": [
-                "$request.header.Authorization"
-              ],
-              "AuthorizerType": "REQUEST",
-              "AuthorizerResultTtlInSeconds": 0,
-              "AuthorizerPayloadFormatVersion": "2.0",
-              "AuthorizerUri": {
-                "Fn::Join": [
-                  "",
-                  [
-                    "arn:",
-                    {
-                      "Ref": "AWS::Partition"
-                    },
-                    ":apigateway:",
-                    {
-                      "Ref": "AWS::Region"
-                    },
-                    ":lambda:path/2015-03-31/functions/",
-                    {
-                      "$ref": "$[\"service\"][\"provider\"][\"compiledCloudFormationTemplate\"][\"Resources\"][\"AuthLambdaAuthorizerPermissionHttpApi\"][\"Properties\"][\"FunctionName\"]"
-                    },
-                    "/invocations"
-                  ]
-                ]
               }
             }
           },
@@ -1395,10 +1323,6 @@
                     }
                   ]
                 ]
-              },
-              "AuthorizationType": "CUSTOM",
-              "AuthorizerId": {
-                "Ref": "HttpApiAuthorizerAuth"
               }
             },
             "DependsOn": "HttpApiIntegrationDeleteQuiz"
@@ -1454,13 +1378,13 @@
               "TimeoutInMillis": 30000
             }
           },
-          "HttpApiRoutePostQuizzesQuizidVarScore": {
+          "HttpApiRoutePostLeaderboardQuizidVar": {
             "Type": "AWS::ApiGatewayV2::Route",
             "Properties": {
               "ApiId": {
                 "Ref": "HttpApi"
               },
-              "RouteKey": "POST /quizzes/{quizId}/score",
+              "RouteKey": "POST /leaderboard/{quizId}",
               "Target": {
                 "Fn::Join": [
                   "/",
@@ -1526,13 +1450,13 @@
               "TimeoutInMillis": 30000
             }
           },
-          "HttpApiRouteGetQuizzesQuizidVarLeaderboard": {
+          "HttpApiRouteGetLeaderboardQuizidVar": {
             "Type": "AWS::ApiGatewayV2::Route",
             "Properties": {
               "ApiId": {
                 "Ref": "HttpApi"
               },
-              "RouteKey": "GET /quizzes/{quizId}/leaderboard",
+              "RouteKey": "GET /leaderboard/{quizId}",
               "Target": {
                 "Fn::Join": [
                   "/",
@@ -1706,25 +1630,16 @@
           "CreateQuizLambdaFunctionQualifiedArn": {
             "Description": "Current Lambda function version",
             "Value": {
-              "Ref": "CreateQuizLambdaVersion9EnIba6OWa4K9BGR27yrQRhovsVHgyaCdqvcUqe4cE"
+              "Ref": "CreateQuizLambdaVersion5Kqe0KzmU8yrwo5nWFBy3qLtUm6vqoqwcJgF6a1NMc"
             },
             "Export": {
               "Name": "sls-quiztopia-api-dev-CreateQuizLambdaFunctionQualifiedArn"
             }
           },
-          "SignupLambdaFunctionQualifiedArn": {
-            "Description": "Current Lambda function version",
-            "Value": {
-              "Ref": "SignupLambdaVersionK1XpOiO2OReQE0Sx5Unyy78cSKtHqxYhg421lINk0"
-            },
-            "Export": {
-              "Name": "sls-quiztopia-api-dev-SignupLambdaFunctionQualifiedArn"
-            }
-          },
           "GetQuizzesLambdaFunctionQualifiedArn": {
             "Description": "Current Lambda function version",
             "Value": {
-              "Ref": "GetQuizzesLambdaVersionqk6gUlsUdDra4ly5hISpYI0SorxqwmKNNYyg2ZgolMU"
+              "Ref": "GetQuizzesLambdaVersionZxaBYTyyNZ3XX2kAMwA0lPC8gpbntld5MPUWa1KuI"
             },
             "Export": {
               "Name": "sls-quiztopia-api-dev-GetQuizzesLambdaFunctionQualifiedArn"
@@ -1733,34 +1648,25 @@
           "LoginLambdaFunctionQualifiedArn": {
             "Description": "Current Lambda function version",
             "Value": {
-              "Ref": "LoginLambdaVersiondjKKTKzaraucm2qFY0YC3XnYPkXYBKAX10Bl3QoPrmk"
+              "Ref": "LoginLambdaVersionPhebGB0UVs1MIpu2eIayRUGqz7nQFPpMu5zXWZIx4"
             },
             "Export": {
               "Name": "sls-quiztopia-api-dev-LoginLambdaFunctionQualifiedArn"
             }
           },
-          "GetQuizQuestionsLambdaFunctionQualifiedArn": {
+          "SignupLambdaFunctionQualifiedArn": {
             "Description": "Current Lambda function version",
             "Value": {
-              "Ref": "GetQuizQuestionsLambdaVersionKPMSLQiX4luP6g75YvE2E4cjWR8L7UbebmhvpiB7akU"
+              "Ref": "SignupLambdaVersionXVuFSK0Mgz7qPfKzldU1XsVAyiEbhDMoJS4d8LmnJnQ"
             },
             "Export": {
-              "Name": "sls-quiztopia-api-dev-GetQuizQuestionsLambdaFunctionQualifiedArn"
-            }
-          },
-          "GetQuizByIdLambdaFunctionQualifiedArn": {
-            "Description": "Current Lambda function version",
-            "Value": {
-              "Ref": "GetQuizByIdLambdaVersionTInNFQTUgECdZmqKEwyTP2zWkNFYP4xqHMsSflGNP0w"
-            },
-            "Export": {
-              "Name": "sls-quiztopia-api-dev-GetQuizByIdLambdaFunctionQualifiedArn"
+              "Name": "sls-quiztopia-api-dev-SignupLambdaFunctionQualifiedArn"
             }
           },
           "DeleteQuizLambdaFunctionQualifiedArn": {
             "Description": "Current Lambda function version",
             "Value": {
-              "Ref": "DeleteQuizLambdaVersionHbkIF3sUpalGUuYR31tX9tZgy0lCM8hSOnYBcUWz4I"
+              "Ref": "DeleteQuizLambdaVersionZBwDDXwRgOHOCVGSMckpPgozHUJKIBatLeew1ZKnk"
             },
             "Export": {
               "Name": "sls-quiztopia-api-dev-DeleteQuizLambdaFunctionQualifiedArn"
@@ -1769,25 +1675,34 @@
           "CreateQuizQuestionLambdaFunctionQualifiedArn": {
             "Description": "Current Lambda function version",
             "Value": {
-              "Ref": "CreateQuizQuestionLambdaVersionPw6lC5nFIOF9RoLrfCr9WwfPxAVokdqnSzGa1plGAKI"
+              "Ref": "CreateQuizQuestionLambdaVersionftDmYC8ybJBbnklcfhoAlFCCogC3pkxVLX8pA8EZLk"
             },
             "Export": {
               "Name": "sls-quiztopia-api-dev-CreateQuizQuestionLambdaFunctionQualifiedArn"
             }
           },
-          "SwaggerHandlerLambdaFunctionQualifiedArn": {
+          "GetQuizQuestionsLambdaFunctionQualifiedArn": {
             "Description": "Current Lambda function version",
             "Value": {
-              "Ref": "SwaggerHandlerLambdaVersionPp4yNWgm8NVmq0m2iNIYwLBJcxzqF4y5fVtqO9slOKc"
+              "Ref": "GetQuizQuestionsLambdaVersionqKFm34uFUHIxCCUPPvs0zY0oHAAI4oIbudBLryr1Hp0"
             },
             "Export": {
-              "Name": "sls-quiztopia-api-dev-SwaggerHandlerLambdaFunctionQualifiedArn"
+              "Name": "sls-quiztopia-api-dev-GetQuizQuestionsLambdaFunctionQualifiedArn"
+            }
+          },
+          "GetQuizByIdLambdaFunctionQualifiedArn": {
+            "Description": "Current Lambda function version",
+            "Value": {
+              "Ref": "GetQuizByIdLambdaVersion59NcZoWG6uYkeiy5bLuWgoI8D9xijhLhEweKhUN2U"
+            },
+            "Export": {
+              "Name": "sls-quiztopia-api-dev-GetQuizByIdLambdaFunctionQualifiedArn"
             }
           },
           "GetLeaderboardLambdaFunctionQualifiedArn": {
             "Description": "Current Lambda function version",
             "Value": {
-              "Ref": "GetLeaderboardLambdaVersionovRcXGsahgq0X0fR283K9GIzyOLrdaPHHk6qK73o"
+              "Ref": "GetLeaderboardLambdaVersionQXsTa1C3WY7yeXLTyo9nRfjtHspz5AnkVkDsMwZKzk"
             },
             "Export": {
               "Name": "sls-quiztopia-api-dev-GetLeaderboardLambdaFunctionQualifiedArn"
@@ -1796,10 +1711,19 @@
           "RegisterQuizScoreHandlerLambdaFunctionQualifiedArn": {
             "Description": "Current Lambda function version",
             "Value": {
-              "Ref": "RegisterQuizScoreHandlerLambdaVersionMozUbhPecytzazWSFk3Zdse9WHJIlgndebTRCbNRr8"
+              "Ref": "RegisterQuizScoreHandlerLambdaVersionPRaianc3waT7GUemfy1CDdchRmOjAQbeSZJfIBqWg"
             },
             "Export": {
               "Name": "sls-quiztopia-api-dev-RegisterQuizScoreHandlerLambdaFunctionQualifiedArn"
+            }
+          },
+          "SwaggerHandlerLambdaFunctionQualifiedArn": {
+            "Description": "Current Lambda function version",
+            "Value": {
+              "Ref": "SwaggerHandlerLambdaVersion43Y4eT1JG5NQZgCIkqmbd937nWIdfZNLKa6IvEyqDQc"
+            },
+            "Export": {
+              "Name": "sls-quiztopia-api-dev-SwaggerHandlerLambdaFunctionQualifiedArn"
             }
           },
           "HttpApiId": {
@@ -1943,9 +1867,6 @@
           }
         ],
         "name": "quiztopia-api-dev-signup",
-        "environment": {
-          "NODE_OPTIONS": "--enable-source-maps"
-        },
         "package": {
           "artifact": "D:\\JSutvYH\\code\\quiztopia-api\\.serverless\\signup.zip"
         },
@@ -1953,7 +1874,7 @@
         "timeout": 11,
         "runtime": "nodejs20.x",
         "vpc": {},
-        "versionLogicalId": "SignupLambdaVersionK1XpOiO2OReQE0Sx5Unyy78cSKtHqxYhg421lINk0"
+        "versionLogicalId": "SignupLambdaVersionXVuFSK0Mgz7qPfKzldU1XsVAyiEbhDMoJS4d8LmnJnQ"
       },
       "login": {
         "handler": "dist/rootHandler.loginHandler",
@@ -1968,9 +1889,6 @@
           }
         ],
         "name": "quiztopia-api-dev-login",
-        "environment": {
-          "NODE_OPTIONS": "--enable-source-maps"
-        },
         "package": {
           "artifact": "D:\\JSutvYH\\code\\quiztopia-api\\.serverless\\login.zip"
         },
@@ -1978,7 +1896,7 @@
         "timeout": 11,
         "runtime": "nodejs20.x",
         "vpc": {},
-        "versionLogicalId": "LoginLambdaVersiondjKKTKzaraucm2qFY0YC3XnYPkXYBKAX10Bl3QoPrmk"
+        "versionLogicalId": "LoginLambdaVersionPhebGB0UVs1MIpu2eIayRUGqz7nQFPpMu5zXWZIx4"
       },
       "createQuiz": {
         "handler": "dist/rootHandler.createQuizHandler",
@@ -1993,9 +1911,6 @@
           }
         ],
         "name": "quiztopia-api-dev-createQuiz",
-        "environment": {
-          "NODE_OPTIONS": "--enable-source-maps"
-        },
         "package": {
           "artifact": "D:\\JSutvYH\\code\\quiztopia-api\\.serverless\\createQuiz.zip"
         },
@@ -2003,7 +1918,7 @@
         "timeout": 11,
         "runtime": "nodejs20.x",
         "vpc": {},
-        "versionLogicalId": "CreateQuizLambdaVersion9EnIba6OWa4K9BGR27yrQRhovsVHgyaCdqvcUqe4cE"
+        "versionLogicalId": "CreateQuizLambdaVersion5Kqe0KzmU8yrwo5nWFBy3qLtUm6vqoqwcJgF6a1NMc"
       },
       "getQuizzes": {
         "handler": "dist/rootHandler.getQuizzesHandler",
@@ -2018,9 +1933,6 @@
           }
         ],
         "name": "quiztopia-api-dev-getQuizzes",
-        "environment": {
-          "NODE_OPTIONS": "--enable-source-maps"
-        },
         "package": {
           "artifact": "D:\\JSutvYH\\code\\quiztopia-api\\.serverless\\getQuizzes.zip"
         },
@@ -2028,7 +1940,7 @@
         "timeout": 11,
         "runtime": "nodejs20.x",
         "vpc": {},
-        "versionLogicalId": "GetQuizzesLambdaVersionqk6gUlsUdDra4ly5hISpYI0SorxqwmKNNYyg2ZgolMU"
+        "versionLogicalId": "GetQuizzesLambdaVersionZxaBYTyyNZ3XX2kAMwA0lPC8gpbntld5MPUWa1KuI"
       },
       "getQuizById": {
         "handler": "dist/rootHandler.getQuizHandler",
@@ -2050,7 +1962,7 @@
         "timeout": 11,
         "runtime": "nodejs20.x",
         "vpc": {},
-        "versionLogicalId": "GetQuizByIdLambdaVersionTInNFQTUgECdZmqKEwyTP2zWkNFYP4xqHMsSflGNP0w"
+        "versionLogicalId": "GetQuizByIdLambdaVersion59NcZoWG6uYkeiy5bLuWgoI8D9xijhLhEweKhUN2U"
       },
       "getQuizQuestions": {
         "handler": "dist/rootHandler.getQuizQuestionsHandler",
@@ -2065,9 +1977,6 @@
           }
         ],
         "name": "quiztopia-api-dev-getQuizQuestions",
-        "environment": {
-          "NODE_OPTIONS": "--enable-source-maps"
-        },
         "package": {
           "artifact": "D:\\JSutvYH\\code\\quiztopia-api\\.serverless\\getQuizQuestions.zip"
         },
@@ -2075,7 +1984,7 @@
         "timeout": 11,
         "runtime": "nodejs20.x",
         "vpc": {},
-        "versionLogicalId": "GetQuizQuestionsLambdaVersionKPMSLQiX4luP6g75YvE2E4cjWR8L7UbebmhvpiB7akU"
+        "versionLogicalId": "GetQuizQuestionsLambdaVersionqKFm34uFUHIxCCUPPvs0zY0oHAAI4oIbudBLryr1Hp0"
       },
       "createQuizQuestion": {
         "handler": "dist/rootHandler.createQuizQuestionHandler",
@@ -2090,9 +1999,6 @@
           }
         ],
         "name": "quiztopia-api-dev-createQuizQuestion",
-        "environment": {
-          "NODE_OPTIONS": "--enable-source-maps"
-        },
         "package": {
           "artifact": "D:\\JSutvYH\\code\\quiztopia-api\\.serverless\\createQuizQuestion.zip"
         },
@@ -2100,7 +2006,7 @@
         "timeout": 11,
         "runtime": "nodejs20.x",
         "vpc": {},
-        "versionLogicalId": "CreateQuizQuestionLambdaVersionPw6lC5nFIOF9RoLrfCr9WwfPxAVokdqnSzGa1plGAKI"
+        "versionLogicalId": "CreateQuizQuestionLambdaVersionftDmYC8ybJBbnklcfhoAlFCCogC3pkxVLX8pA8EZLk"
       },
       "deleteQuiz": {
         "handler": "dist/rootHandler.deleteQuizHandler",
@@ -2108,32 +2014,13 @@
           {
             "httpApi": {
               "path": "/quizzes/{quizId}",
-              "method": "DELETE",
-              "authorizer": {
-                "name": "auth"
-              }
+              "method": "delete"
             },
             "resolvedMethod": "DELETE",
             "resolvedPath": "/quizzes/{quizId}"
           }
         ],
         "name": "quiztopia-api-dev-deleteQuiz",
-        "environment": {
-          "NODE_OPTIONS": "--enable-source-maps"
-        },
-        "package": {
-          "artifact": "D:\\code\\kopiQuiz\\Quiztopia-API\\.serverless\\build\\quiztopia-api-deleteQuiz.zip"
-        },
-        "memory": 128,
-        "timeout": 10,
-        "runtime": "nodejs20.x",
-        "vpc": {},
-        "versionLogicalId": "DeleteQuizLambdaVersionlWq235e4NsKxugsgGaYSwKSzERqRcBCsNEbuKy4KlJI"
-      },
-      "auth": {
-        "handler": "src/auth/authorizer.handler",
-        "events": [],
-        "name": "quiztopia-api-dev-auth",
         "package": {
           "artifact": "D:\\JSutvYH\\code\\quiztopia-api\\.serverless\\deleteQuiz.zip"
         },
@@ -2141,18 +2028,18 @@
         "timeout": 11,
         "runtime": "nodejs20.x",
         "vpc": {},
-        "versionLogicalId": "DeleteQuizLambdaVersionHbkIF3sUpalGUuYR31tX9tZgy0lCM8hSOnYBcUWz4I"
+        "versionLogicalId": "DeleteQuizLambdaVersionZBwDDXwRgOHOCVGSMckpPgozHUJKIBatLeew1ZKnk"
       },
       "registerQuizScoreHandler": {
         "handler": "dist/rootHandler.registerQuizScoreHandler",
         "events": [
           {
             "httpApi": {
-              "path": "/quizzes/{quizId}/score",
+              "path": "/leaderboard/{quizId}",
               "method": "post"
             },
             "resolvedMethod": "POST",
-            "resolvedPath": "/quizzes/{quizId}/score"
+            "resolvedPath": "/leaderboard/{quizId}"
           }
         ],
         "name": "quiztopia-api-dev-registerQuizScoreHandler",
@@ -2163,24 +2050,21 @@
         "timeout": 11,
         "runtime": "nodejs20.x",
         "vpc": {},
-        "versionLogicalId": "RegisterQuizScoreHandlerLambdaVersionMozUbhPecytzazWSFk3Zdse9WHJIlgndebTRCbNRr8"
+        "versionLogicalId": "RegisterQuizScoreHandlerLambdaVersionPRaianc3waT7GUemfy1CDdchRmOjAQbeSZJfIBqWg"
       },
       "getLeaderboard": {
         "handler": "dist/rootHandler.getLeaderboardHandler",
         "events": [
           {
             "httpApi": {
-              "path": "/quizzes/{quizId}/leaderboard",
+              "path": "/leaderboard/{quizId}",
               "method": "get"
             },
             "resolvedMethod": "GET",
-            "resolvedPath": "/quizzes/{quizId}/leaderboard"
+            "resolvedPath": "/leaderboard/{quizId}"
           }
         ],
         "name": "quiztopia-api-dev-getLeaderboard",
-        "environment": {
-          "NODE_OPTIONS": "--enable-source-maps"
-        },
         "package": {
           "artifact": "D:\\JSutvYH\\code\\quiztopia-api\\.serverless\\getLeaderboard.zip"
         },
@@ -2188,7 +2072,7 @@
         "timeout": 11,
         "runtime": "nodejs20.x",
         "vpc": {},
-        "versionLogicalId": "GetLeaderboardLambdaVersionovRcXGsahgq0X0fR283K9GIzyOLrdaPHHk6qK73o"
+        "versionLogicalId": "GetLeaderboardLambdaVersionQXsTa1C3WY7yeXLTyo9nRfjtHspz5AnkVkDsMwZKzk"
       },
       "swaggerHandler": {
         "handler": "dist/rootHandler.swaggerHandler",
@@ -2218,7 +2102,7 @@
         "timeout": 11,
         "runtime": "nodejs20.x",
         "vpc": {},
-        "versionLogicalId": "SwaggerHandlerLambdaVersionPp4yNWgm8NVmq0m2iNIYwLBJcxzqF4y5fVtqO9slOKc"
+        "versionLogicalId": "SwaggerHandlerLambdaVersion43Y4eT1JG5NQZgCIkqmbd937nWIdfZNLKa6IvEyqDQc"
       }
     },
     "resources": {
@@ -2280,10 +2164,9 @@
       "Outputs": {}
     },
     "configValidationMode": "warn",
-    "serviceFilename": "serverless",
+    "serviceFilename": "serverless.yml",
     "initialServerlessConfig": {
       "service": "quiztopia-api",
-      "frameworkVersion": "4",
       "plugins": {
         "$ref": "$[\"service\"][\"plugins\"]"
       },
@@ -2304,7 +2187,7 @@
           "node_modules/aws-sdk/**"
         ],
         "artifactsS3KeyDirname": "serverless/quiztopia-api/dev/code-artifacts",
-        "artifactDirectoryName": "serverless/quiztopia-api/dev/1760136285493-2025-10-10T22:44:45.493Z"
+        "artifactDirectoryName": "serverless/quiztopia-api/dev/1760452242323-2025-10-14T14:30:42.323Z"
       },
       "functions": {
         "$ref": "$[\"service\"][\"functions\"]"
@@ -2313,13 +2196,12 @@
         "$ref": "$[\"service\"][\"resources\"]"
       }
     },
-    "appId": null,
-    "orgId": null,
-    "layers": {}
+    "layers": {},
+    "isDashboardMonitoringPreconfigured": false
   },
   "package": {
     "individually": true,
-    "artifactDirectoryName": "serverless/quiztopia-api/dev/1760136285493-2025-10-10T22:44:45.493Z",
+    "artifactDirectoryName": "serverless/quiztopia-api/dev/1760452242323-2025-10-14T14:30:42.323Z",
     "artifact": ""
   }
 }
